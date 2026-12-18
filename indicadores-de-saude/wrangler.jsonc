@@ -1,0 +1,8 @@
+{
+  // O nome precisa ser igual ao nome do projeto no painel da Cloudflare.
+  "name": "indicadores-de-saude",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./public"
+  }
+}

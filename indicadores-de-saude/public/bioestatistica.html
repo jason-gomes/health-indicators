@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js" data-title-pt="Parte 2: Bioestatística | Indicadores de Saúde | Jason Gomes" data-title-en="Part 2: Biostatistics | Health Indicators | Jason Gomes" data-desc-pt="De variáveis e amostragem ao teste de hipóteses e ao intervalo de confiança." data-desc-en="From variables and sampling to hypothesis testing and the confidence interval.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parte 2: Bioestatística | Indicadores de Saúde | Jason Gomes</title>
+<meta name="description" content="De variáveis e amostragem ao teste de hipóteses e ao intervalo de confiança.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/literata-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo"><span data-l="pt">Ir para o conteúdo</span><span data-l="en">Skip to content</span></a>
+<aside class="draft" aria-label="Rascunho / Draft"><div class="wrap"><p data-l="pt">Versão de rascunho, em revisão pelo autor. Os exemplos numéricos são fictícios, salvo quando indicado.</p><p data-l="en">Draft version, under review by the author. Numerical examples are fictional unless stated otherwise.</p></div></aside>
+<header class="top"><div class="wrap top__in">
+<a class="brand" data-page="index.html" href="index.html"><img src="favicon.svg" alt="" width="28" height="28"><span><span data-l="pt">Indicadores de Saúde</span><span data-l="en">Health Indicators</span></span></a>
+<nav class="nav" aria-label="Principal"><a data-page="index.html" href="index.html"><span data-l="pt">Início</span><span data-l="en">Home</span></a><a data-page="epidemiologia.html" href="epidemiologia.html"><span data-l="pt">Epidemiologia</span><span data-l="en">Epidemiology</span></a><a data-page="bioestatistica.html" href="bioestatistica.html" aria-current="page"><span data-l="pt">Bioestatística</span><span data-l="en">Biostatistics</span></a><a data-page="sobre.html" href="sobre.html"><span data-l="pt">Sobre</span><span data-l="en">About</span></a></nav>
+<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true" lang="pt-BR">Português</button><button type="button" data-set-lang="en" aria-pressed="false" lang="en">English</button></div>
+</div></header>
+<main id="conteudo" tabindex="-1">
+<div class="wrap page">
+<div class="page__head"><h1><span data-l="pt">Parte 2: Bioestatística</span><span data-l="en">Part 2: Biostatistics</span></h1><p><span data-l="pt">De variáveis e amostragem ao teste de hipóteses e ao intervalo de confiança.</span><span data-l="en">From variables and sampling to hypothesis testing and the confidence interval.</span></p></div>
+<details class="side"><summary><span data-l="pt">Tópicos desta parte</span><span data-l="en">Topics in this part</span></summary><ol><li><a data-page="bioestatistica.html" data-hash="#definicao" href="bioestatistica.html#definicao"><span>13</span><span><span data-l="pt">Aplicações e definição de bioestatística</span><span data-l="en">Applications and definition of biostatistics</span></span></a></li><li><a data-page="bioestatistica.html" data-hash="#amostragem" href="bioestatistica.html#amostragem"><span>14</span><span><span data-l="pt">Amostragem e randomização</span><span data-l="en">Sampling and randomisation</span></span></a></li><li><a data-page="bioestatistica.html" data-hash="#variaveis" href="bioestatistica.html#variaveis"><span>15</span><span><span data-l="pt">Tipos de variáveis</span><span data-l="en">Types of variables</span></span></a></li><li><a data-page="bioestatistica.html" data-hash="#descritiva-numerica" href="bioestatistica.html#descritiva-numerica"><span>16</span><span><span data-l="pt">Tendência central, dispersão e normalidade</span><span data-l="en">Central tendency, dispersion and normality</span></span></a></li><li><a data-page="bioestatistica.html" data-hash="#hipoteses-erros" href="bioestatistica.html#hipoteses-erros"><span>17</span><span><span data-l="pt">Tipos de hipóteses e erros tipo I e II</span><span data-l="en">Types of hypotheses and type I and II errors</span></span></a></li><li><a data-page="bioestatistica.html" data-hash="#valor-z" href="bioestatistica.html#valor-z"><span>18</span><span><span data-l="pt">Valor Z e gráficos em bioestatística</span><span data-l="en">The Z value and charts in biostatistics</span></span></a></li><li><a data-page="bioestatistica.html" data-hash="#pressao-arterial" href="bioestatistica.html#pressao-arterial"><span>19</span><span><span data-l="pt">Dinâmica da pressão arterial e normalidade na prática</span><span data-l="en">Blood pressure activity and normality in practice</span></span></a></li><li><a data-page="bioestatistica.html" data-hash="#valor-p" href="bioestatistica.html#valor-p"><span>20</span><span><span data-l="pt">Teste de hipóteses e valor-p</span><span data-l="en">Hypothesis testing and the p-value</span></span></a></li><li><a data-page="bioestatistica.html" data-hash="#intervalo-confianca" href="bioestatistica.html#intervalo-confianca"><span>21</span><span><span data-l="pt">Intervalos de confiança</span><span data-l="en">Confidence intervals</span></span></a></li><li><a data-page="bioestatistica.html" data-hash="#revisao" href="bioestatistica.html#revisao"><span>22</span><span><span data-l="pt">Exercícios de revisão</span><span data-l="en">Review exercises</span></span></a></li></ol></details>
+<div class="main" data-m="bio">
+<section class="topic" id="definicao" aria-labelledby="definicao-h">
+<h2 id="definicao-h"><span class="n"><span data-l="pt">Tópico 13</span><span data-l="en">Topic 13</span></span><span data-l="pt">Aplicações e definição de bioestatística</span><span data-l="en">Applications and definition of biostatistics</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">Bioestatística é a estatística aplicada às ciências da vida. Ela coleta, organiza, resume e interpreta dados de saúde e de biologia, e diz quanta incerteza existe em cada conclusão.</p>
+<h3>Para que serve</h3>
+<ul>
+<li>Saber se um medicamento ou uma intervenção funciona, e o quanto.</li>
+<li>Avaliar a qualidade de um exame de diagnóstico.</li>
+<li>Planejar um estudo: quantas pessoas incluir e como escolhê-las.</li>
+<li>Ler com senso crítico os artigos que justificam uma conduta.</li>
+<li>Acompanhar indicadores de saúde de uma população.</li>
+</ul>
+<h3>Dados de estatística não são dados de bioestatística</h3>
+<p>A estatística relaciona números entre si, e pode encontrar relações onde não existe nenhuma. Uma série de vendas de sorvete e uma série de ataques de tubarão sobem e descem juntas ao longo do ano. Um gráfico mostraria uma associação forte. Mas o sorvete não atrai tubarões: no verão mais gente toma sorvete e mais gente vai à praia. É o calor que explica as duas, e a associação é <strong>espúria</strong>.</p>
+<p>A bioestatística exige mais que a conta. Pede <strong>plausibilidade biológica</strong>: a pergunta da pesquisa e as associações que testamos precisam fazer sentido do ponto de vista da biologia e da saúde. Esse é o ponto em que a estatística, a epidemiologia e a clínica se encontram.</p>
+<h3>Etapas de uma pesquisa</h3>
+<ol class="steps">
+<li>Formular objetivos (ou novos objetivos).</li>
+<li>Planejar o estudo e coletar os dados.</li>
+<li>Observar os dados.</li>
+<li>Fazer a análise descritiva.</li>
+<li>Fazer a análise inferencial.</li>
+<li>Concluir.</li>
+</ol>
+<h3>Descritiva e inferencial</h3>
+<p>A <strong>estatística descritiva</strong> resume os dados que temos, sem concluir nada sobre um grupo maior: médias, proporções, tabelas, gráficos. A <strong>estatística inferencial</strong> usa a experiência de um grupo pequeno, a amostra, para tirar conclusões sobre um grupo grande, a população, e mede a incerteza dessas conclusões.</p>
+<h3>Exemplo resolvido</h3>
+<p>Em um estudo fictício com 40 pessoas, 20 receberam um medicamento anti-hipertensivo e 20 receberam placebo. Ao final, a pressão sistólica caiu em média 8 mmHg no grupo do medicamento e 3 mmHg no grupo placebo.</p>
+<div class="eq">Diferença observada: 8 − 3 = 5 mmHg</div>
+<p>Descrever os dois grupos é estatística descritiva. A pergunta inferencial é outra: uma diferença de 5 mmHg em 40 pessoas é maior do que o acaso costuma produzir? Se o estudo fosse repetido com outras 40 pessoas, o resultado seria parecido? Os próximos tópicos dão as ferramentas para responder.</p>
+<h3>Exercício 1</h3>
+<p>Classifique cada afirmação como descritiva ou inferencial: (a) "a idade média dos 200 pacientes deste ambulatório é 54 anos"; (b) "a idade média de todos os pacientes com esta doença no Brasil está entre 52 e 56 anos"; (c) "30% dos participantes tiveram efeito colateral".</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>(a) descritiva: resume os dados que temos. (b) inferencial: parte de uma amostra para dizer algo sobre uma população maior, e traz a incerteza em forma de intervalo. (c) descritiva, se falar só dos participantes do estudo; seria inferencial se fosse apresentada como estimativa para todos os pacientes.</p>
+</div></details>
+<h3>Exercício 2</h3>
+<p>Em uma cidade litorânea, mês a mês, as vendas de sorvete e os ataques de tubarão sobem e descem juntos. Dá para concluir que o sorvete causa ataques?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Não. Há um terceiro fator que explica os dois, o verão: com calor, mais gente toma sorvete e mais gente entra no mar. Além disso, não há plausibilidade biológica para o sorvete provocar ataques. Associação não é causa.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">Biostatistics is statistics applied to the life sciences. It collects, organises, summarises and interprets health and biological data, and tells how much uncertainty there is in each conclusion.</p>
+<h3>What it is for</h3>
+<ul>
+<li>Knowing whether a drug or an intervention works, and by how much.</li>
+<li>Assessing the quality of a diagnostic test.</li>
+<li>Planning a study: how many people to include and how to choose them.</li>
+<li>Reading critically the articles that justify a clinical decision.</li>
+<li>Monitoring the health indicators of a population.</li>
+</ul>
+<h3>Statistical data are not biostatistical data</h3>
+<p>Statistics relates numbers to each other, and can find relationships where none exists. A series of ice cream sales and a series of shark attacks rise and fall together over the year. A chart would show a strong association. But ice cream does not attract sharks: in summer more people eat ice cream and more people go to the beach. Heat explains both, and the association is <strong>spurious</strong>.</p>
+<p>Biostatistics demands more than calculation. It requires <strong>biological plausibility</strong>: the research question and the associations we test must make sense from the point of view of biology and health. This is where statistics, epidemiology and clinical practice meet.</p>
+<h3>Stages of a study</h3>
+<ol class="steps">
+<li>Formulate objectives (or new objectives).</li>
+<li>Plan the study and collect the data.</li>
+<li>Observe the data.</li>
+<li>Carry out the descriptive analysis.</li>
+<li>Carry out the inferential analysis.</li>
+<li>Conclude.</li>
+</ol>
+<h3>Descriptive and inferential</h3>
+<p><strong>Descriptive statistics</strong> summarise the data we have, without concluding anything about a larger group: means, proportions, tables, charts. <strong>Inferential statistics</strong> use the experience of a small group, the sample, to draw conclusions about a large group, the population, and measure the uncertainty of those conclusions.</p>
+<h3>Worked example</h3>
+<p>In a fictional study with 40 people, 20 received an antihypertensive drug and 20 received placebo. At the end, systolic blood pressure fell by 8 mmHg on average in the drug group and 3 mmHg in the placebo group.</p>
+<div class="eq">Observed difference: 8 − 3 = 5 mmHg</div>
+<p>Describing the two groups is descriptive statistics. The inferential question is different: is a 5 mmHg difference in 40 people larger than chance usually produces? If the study were repeated with another 40 people, would the result be similar? The next topics give the tools to answer.</p>
+<h3>Exercise 1</h3>
+<p>Classify each statement as descriptive or inferential: (a) "the mean age of the 200 patients in this clinic is 54 years"; (b) "the mean age of all patients with this disease in Brazil is between 52 and 56 years"; (c) "30% of participants had a side effect".</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>(a) descriptive: it summarises the data we have. (b) inferential: it starts from a sample to say something about a larger population, and expresses the uncertainty as an interval. (c) descriptive, if it speaks only of the study participants; it would be inferential if presented as an estimate for all patients.</p>
+</div></details>
+<h3>Exercise 2</h3>
+<p>In a coastal city, month by month, ice cream sales and shark attacks rise and fall together. Can we conclude that ice cream causes attacks?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>No. A third factor explains both, summer: when it is hot, more people eat ice cream and more people go into the sea. Moreover, there is no biological plausibility for ice cream to cause attacks. Association is not causation.</p>
+</div></details>
+</div>
+</section><section class="topic" id="amostragem" aria-labelledby="amostragem-h">
+<h2 id="amostragem-h"><span class="n"><span data-l="pt">Tópico 14</span><span data-l="en">Topic 14</span></span><span data-l="pt">Amostragem e randomização</span><span data-l="en">Sampling and randomisation</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">Dois sorteios diferentes sustentam quase tudo o que sabemos sobre tratamentos e populações: o sorteio de <em>quem entra</em> no estudo (amostragem) e o sorteio de <em>quem recebe o quê</em> (randomização). Servem a objetivos diferentes.</p>
+<h3>População e amostra</h3>
+<p>A <strong>população</strong> é o conjunto de pessoas (ou de unidades, como animais e culturas de células) que têm a característica que queremos estudar. O que define uma população é o que não varia entre os indivíduos: por exemplo, ter pressão alta. A pergunta da pesquisa é dirigida a essa população. Para saber se um novo anti-hipertensivo funciona, é preciso testá-lo em pessoas com pressão alta.</p>
+<p>Não dá para testar em todas, então escolhemos uma <strong>amostra</strong>, qualquer subconjunto da população. Quando se estudam todos os elementos, temos um <em>censo</em>, o que quase nunca é viável. As amostras têm três vantagens: custam menos, dão resultado mais rápido e reduzem o risco (por exemplo, de procedimentos invasivos e efeitos colaterais). É possível tirar várias amostras diferentes da mesma população.</p>
+<p>A amostra deve ser <strong>representativa</strong>: uma miniatura da população. Uma amostra que não representa bem a população é <strong>enviesada</strong>. Se quisermos conhecer hábitos de saúde dos adultos de uma cidade e entrevistarmos pessoas só na praça de alimentação de um shopping, é muito provável que a amostra nos leve a conclusões erradas.</p>
+<h3>Técnicas de amostragem</h3>
+<table class="data">
+<thead><tr><th>Grupo</th><th>Técnicas</th></tr></thead>
+<tbody>
+<tr><th scope="row">Probabilística</th><td>Aleatória simples; estratificada</td></tr>
+<tr><th scope="row">Semiprobabilística</th><td>Sistemática; por conglomerados; por cotas</td></tr>
+<tr><th scope="row">Não probabilística</th><td>Por conveniência (voluntários)</td></tr>
+</tbody></table>
+<p>Na amostragem <strong>probabilística</strong>, todos têm a mesma chance de entrar na amostra e a seleção é aleatória. É a forma com maior chance de obter uma amostra representativa, e ela equilibra tanto os fatores que conhecemos como os que não conhecemos e poderiam influenciar o resultado. A desvantagem é prática: em grande parte dos estudos populacionais, é muito difícil, porque nunca é verdade que todos os indivíduos têm a mesma chance de ser sorteados.</p>
+<ul>
+<li><strong>Aleatória simples:</strong> o sorteio é feito na população inteira. Um fisioterapeuta quer entrevistar 5% dos 1.000 pacientes de sua clínica: sorteia 50, com um gerador de números aleatórios.</li>
+<li><strong>Estratificada:</strong> a população é dividida em estratos (sexo, etnia, renda) e sorteia-se em cada estrato uma amostra proporcional ao seu tamanho. Garante que todos os estratos apareçam. Se 60% dos 1.000 pacientes são mulheres, a amostra de 50 terá 30 mulheres e 20 homens.</li>
+<li><strong>Sistemática:</strong> os indivíduos são escolhidos por um sistema fixo. Uma nutricionista tem 200 pacientes com diabetes e quer uma amostra de 50: seleciona 1 a cada 4. Ordena a lista, sorteia um número entre os 4 primeiros (digamos, o 2) e segue de 4 em 4: 2, 6, 10, 14, e assim por diante.</li>
+<li><strong>Por conglomerados:</strong> sorteiam-se grupos que já existem (escolas, asilos, academias) e estudam-se todos dentro deles. Um médico quer saber o uso de esteroides anabolizantes entre frequentadores de academias: sorteia 10 academias da cidade e entrevista todos os clientes.</li>
+<li><strong>Por cotas:</strong> parecida com a estratificada, mas os elementos de cada cota não são sorteados: entram os primeiros que o pesquisador encontra e que cumprem o perfil. Entrevistar na rua 30 homens com mais de 50 anos e 20 mulheres com menos de 30 é um exemplo.</li>
+<li><strong>Por conveniência:</strong> participam voluntários, ou os pacientes de um só lugar. É o caso dos estudos de pesquisa clínica, em que apenas voluntários podem participar. A amostra não representa toda a população.</li>
+</ul>
+<p>Alguns autores classificam a sistemática e a de conglomerados como probabilísticas. O importante é saber o que cada uma garante e o que não garante.</p>
+<h3>Randomização: quem recebe o quê?</h3>
+<p>Em um ensaio clínico, as pessoas são distribuídas por sorteio entre o grupo que recebe o tratamento e o que recebe o comparador (placebo ou o tratamento usual). O sorteio equilibra, em média, os fatores que conhecemos e os que não conhecemos: idade, gravidade, hábitos. Assim, uma diferença no resultado pode ser atribuída ao tratamento com mais segurança. O <strong>mascaramento</strong> (cegamento) evita que a expectativa de pacientes e profissionais influencie a avaliação.</p>
+<p>Imagine um ensaio em que os médicos escolhessem quem recebe o novo medicamento. Se, sem querer, escolhessem os pacientes menos graves, o grupo do medicamento pareceria melhor mesmo que o remédio não fizesse nada. O sorteio tira essa escolha das mãos de quem avalia.</p>
+<h3>Exercício 1</h3>
+<p>Uma pesquisa de saúde publicada nas redes sociais recebeu 2.000 respostas. Uma amostra de 2.000 é grande. Ela representa a população do município?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Não necessariamente. Quem responde pesquisa nas redes sociais tende a ser diferente de quem não responde: mais jovem, com acesso à internet, mais interessado no tema. Isso é <strong>viés de seleção</strong>, e o tamanho da amostra não o corrige. Uma amostra pequena sorteada com cuidado costuma representar melhor do que uma grande escolhida por quem se oferece.</p>
+</div></details>
+<h3>Exercício 2</h3>
+<p>Classifique a técnica: (a) sortear 10 escolas e entrevistar todos os alunos delas; (b) incluir os voluntários internados no hospital Y; (c) escolher 1 prontuário a cada 5, a partir de um número sorteado; (d) em um bairro com 70% de adultos jovens e 30% de idosos, sortear a amostra dentro de cada grupo, em proporção.</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>(a) por conglomerados (as escolas são os conglomerados); (b) por conveniência; (c) sistemática; (d) estratificada.</p>
+</div></details>
+<p class="note"><strong>Cuidado.</strong> Amostragem aleatória permite <em>generalizar</em>; randomização permite <em>comparar</em>. Um ensaio bem randomizado pode ter recrutado em um único hospital: o resultado vale para quem se parece com aquelas pessoas, e o efeito pode ser diferente em outras populações, por idade, comorbidades, região ou acesso a cuidados.</p>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">Two different draws underlie almost everything we know about treatments and populations: the draw of <em>who enters</em> the study (sampling) and the draw of <em>who receives what</em> (randomisation). They serve different goals.</p>
+<h3>Population and sample</h3>
+<p>The <strong>population</strong> is the set of people (or units, such as animals and cell cultures) that have the characteristic we want to study. What defines a population is what does not vary among individuals: for example, having high blood pressure. The research question is directed at that population. To find out whether a new antihypertensive works, it must be tested in people with high blood pressure.</p>
+<p>We cannot test everyone, so we choose a <strong>sample</strong>, any subset of the population. When every element is studied, we have a <em>census</em>, which is almost never feasible. Samples have three advantages: they cost less, give results faster and reduce risk (for example, from invasive procedures and side effects). Several different samples can be drawn from the same population.</p>
+<p>The sample should be <strong>representative</strong>: a miniature of the population. A sample that does not represent the population well is <strong>biased</strong>. If we want to know the health habits of the adults of a city and interview people only in a shopping-centre food court, the sample is very likely to lead us to wrong conclusions.</p>
+<h3>Sampling techniques</h3>
+<table class="data">
+<thead><tr><th>Group</th><th>Techniques</th></tr></thead>
+<tbody>
+<tr><th scope="row">Probability</th><td>Simple random; stratified</td></tr>
+<tr><th scope="row">Semi-probability</th><td>Systematic; cluster; quota</td></tr>
+<tr><th scope="row">Non-probability</th><td>Convenience (volunteers)</td></tr>
+</tbody></table>
+<p>In <strong>probability</strong> sampling, everyone has the same chance of entering the sample and selection is random. It is the form with the best chance of producing a representative sample, and it balances both the factors we know and those we do not that could influence the result. The drawback is practical: in most population studies it is very hard, because it is never true that all individuals have the same chance of being drawn.</p>
+<ul>
+<li><strong>Simple random:</strong> the draw is made over the whole population. A physiotherapist wants to interview 5% of the 1,000 patients of the clinic: draws 50, with a random number generator.</li>
+<li><strong>Stratified:</strong> the population is divided into strata (sex, ethnicity, income) and a sample proportional to its size is drawn within each stratum. It guarantees that every stratum appears. If 60% of the 1,000 patients are women, the sample of 50 will have 30 women and 20 men.</li>
+<li><strong>Systematic:</strong> individuals are chosen by a fixed system. A nutritionist has 200 patients with diabetes and wants a sample of 50: selects 1 in every 4. She orders the list, draws a number among the first 4 (say, 2) and continues every 4: 2, 6, 10, 14, and so on.</li>
+<li><strong>Cluster:</strong> groups that already exist (schools, care homes, gyms) are drawn and everyone within them is studied. A physician wants to know the use of anabolic steroids among gym-goers: draws 10 gyms in the city and interviews all their clients.</li>
+<li><strong>Quota:</strong> similar to stratified, but the elements of each quota are not drawn: the first people the researcher meets who fit the profile enter. Interviewing 30 men over 50 and 20 women under 30 in the street is an example.</li>
+<li><strong>Convenience:</strong> volunteers take part, or the patients of a single place. This is the case in clinical research studies, in which only volunteers can participate. The sample does not represent the whole population.</li>
+</ul>
+<p>Some authors classify systematic and cluster sampling as probability sampling. What matters is knowing what each one guarantees and what it does not.</p>
+<h3>Randomisation: who receives what?</h3>
+<p>In a clinical trial, people are assigned by lottery to the group that receives the treatment or to the one that receives the comparator (placebo or usual treatment). The draw balances, on average, the factors we know and those we do not: age, severity, habits. So a difference in the outcome can be attributed to the treatment with more confidence. <strong>Blinding</strong> prevents the expectations of patients and professionals from influencing the assessment.</p>
+<p>Imagine a trial in which doctors chose who receives the new drug. If, without meaning to, they chose the less severe patients, the drug group would look better even if the drug did nothing. The draw takes that choice out of the hands of the people who assess.</p>
+<h3>Exercise 1</h3>
+<p>A health survey published on social media received 2,000 answers. A sample of 2,000 is large. Does it represent the population of the municipality?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>Not necessarily. People who answer surveys on social media tend to differ from those who do not: younger, with internet access, more interested in the subject. This is <strong>selection bias</strong>, and sample size does not fix it. A small, carefully drawn sample often represents better than a large one chosen by those who volunteer.</p>
+</div></details>
+<h3>Exercise 2</h3>
+<p>Classify the technique: (a) drawing 10 schools and interviewing all their pupils; (b) including volunteers admitted to hospital Y; (c) choosing 1 record in every 5, starting from a number drawn; (d) in a neighbourhood with 70% young adults and 30% older people, drawing the sample within each group, in proportion.</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>(a) cluster (the schools are the clusters); (b) convenience; (c) systematic; (d) stratified.</p>
+</div></details>
+<p class="note"><strong>Watch out.</strong> Random sampling lets us <em>generalise</em>; randomisation lets us <em>compare</em>. A well-randomised trial may have recruited in a single hospital: the result holds for people who resemble those participants, and the effect may differ in other populations, by age, comorbidities, region or access to care.</p>
+</div>
+</section><section class="topic" id="variaveis" aria-labelledby="variaveis-h">
+<h2 id="variaveis-h"><span class="n"><span data-l="pt">Tópico 15</span><span data-l="en">Topic 15</span></span><span data-l="pt">Tipos de variáveis</span><span data-l="en">Types of variables</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">O tipo de variável decide como resumir os dados, que gráfico usar e que teste aplicar. Por isso a primeira pergunta diante de uma coluna de dados é: que tipo de variável é esta?</p>
+<table class="data">
+<thead><tr><th>Tipo</th><th>Exemplos</th><th>Como resumir</th></tr></thead>
+<tbody>
+<tr><th scope="row">Qualitativa nominal</th><td>Tipo sanguíneo, sexo, cor ou raça, município</td><td>Contagem e proporção; gráfico de barras</td></tr>
+<tr><th scope="row">Qualitativa ordinal</th><td>Estágio da doença (I a IV), escolaridade, grau de satisfação</td><td>Contagem e proporção, respeitando a ordem; mediana</td></tr>
+<tr><th scope="row">Quantitativa discreta</th><td>Número de consultas, de filhos, de internações</td><td>Média ou mediana; barras ou histograma</td></tr>
+<tr><th scope="row">Quantitativa contínua</th><td>Pressão arterial, peso, glicemia, tempo</td><td>Média e desvio padrão, ou mediana e quartis; histograma e boxplot</td></tr>
+</tbody></table>
+<p>As variáveis qualitativas dizem a <em>categoria</em>; as quantitativas dizem <em>quanto</em>. Nas ordinais, as categorias têm ordem, mas a distância entre elas não é conhecida: a diferença entre o estágio I e o II não é igual à diferença entre o III e o IV.</p>
+<h3>Exemplo resolvido</h3>
+<p>Em uma ficha de atendimento, a variável "pressão sistólica" (em mmHg) é quantitativa contínua: faz sentido calcular média e desvio padrão. A variável "pressão classificada em normal, pré-hipertensão e hipertensão" é ordinal: contamos quantas pessoas há em cada categoria. É a mesma informação em duas formas, e a forma limita o que podemos calcular.</p>
+<h3>Exercício</h3>
+<p>Classifique: (a) número de filhos; (b) tipo sanguíneo; (c) estágio do câncer, de I a IV; (d) temperatura corporal; (e) código do município, com números.</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>(a) quantitativa discreta; (b) qualitativa nominal; (c) qualitativa ordinal; (d) quantitativa contínua; (e) qualitativa nominal, apesar dos números: o código identifica o município, e somar ou tirar a média de códigos não faz sentido.</p>
+</div></details>
+<p class="note"><strong>Cuidado.</strong> Ter números na coluna não torna a variável quantitativa. Pergunte sempre se a soma ou a média tem sentido.</p>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">The type of variable decides how to summarise the data, which chart to use and which test to apply. So the first question when facing a column of data is: what type of variable is this?</p>
+<table class="data">
+<thead><tr><th>Type</th><th>Examples</th><th>How to summarise</th></tr></thead>
+<tbody>
+<tr><th scope="row">Qualitative nominal</th><td>Blood type, sex, race or colour, municipality</td><td>Count and proportion; bar chart</td></tr>
+<tr><th scope="row">Qualitative ordinal</th><td>Disease stage (I to IV), schooling, satisfaction level</td><td>Count and proportion, respecting the order; median</td></tr>
+<tr><th scope="row">Quantitative discrete</th><td>Number of visits, children, admissions</td><td>Mean or median; bars or histogram</td></tr>
+<tr><th scope="row">Quantitative continuous</th><td>Blood pressure, weight, blood glucose, time</td><td>Mean and standard deviation, or median and quartiles; histogram and boxplot</td></tr>
+</tbody></table>
+<p>Qualitative variables tell the <em>category</em>; quantitative ones tell <em>how much</em>. In ordinal variables the categories have an order, but the distance between them is unknown: the difference between stage I and II is not equal to the difference between III and IV.</p>
+<h3>Worked example</h3>
+<p>On a clinic form, the variable "systolic pressure" (in mmHg) is quantitative continuous: it makes sense to calculate mean and standard deviation. The variable "pressure classified as normal, pre-hypertension and hypertension" is ordinal: we count how many people are in each category. It is the same information in two forms, and the form limits what we can calculate.</p>
+<h3>Exercise</h3>
+<p>Classify: (a) number of children; (b) blood type; (c) cancer stage, I to IV; (d) body temperature; (e) municipality code, written as numbers.</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>(a) quantitative discrete; (b) qualitative nominal; (c) qualitative ordinal; (d) quantitative continuous; (e) qualitative nominal, despite the numbers: the code identifies the municipality, and adding or averaging codes makes no sense.</p>
+</div></details>
+<p class="note"><strong>Watch out.</strong> Having numbers in the column does not make the variable quantitative. Always ask whether the sum or the mean makes sense.</p>
+</div>
+</section><section class="topic" id="descritiva-numerica" aria-labelledby="descritiva-numerica-h">
+<h2 id="descritiva-numerica-h"><span class="n"><span data-l="pt">Tópico 16</span><span data-l="en">Topic 16</span></span><span data-l="pt">Tendência central, dispersão e normalidade</span><span data-l="en">Central tendency, dispersion and normality</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">A análise descritiva resume os dados antes de qualquer teste. Para variáveis qualitativas, usa-se a distribuição de frequências, absoluta e relativa. Para variáveis quantitativas, precisamos de dois números: um que diga onde os valores estão (tendência central) e outro que diga o quanto se espalham (dispersão).</p>
+<h3>Tendência central</h3>
+<ul>
+<li><strong>Média:</strong> soma dos valores dividida pelo número deles. É sensível a valores extremos. A média da amostra é representada por x̄ e estima a média da população, μ.</li>
+<li><strong>Mediana:</strong> o valor do meio, depois de ordenar. Metade dos valores está abaixo dela e metade acima. Quase não é afetada por extremos.</li>
+<li><strong>Moda:</strong> o valor mais frequente.</li>
+</ul>
+<p>Cuidado com a ideia de que a média separa a turma em duas metades iguais: se a nota média da turma é 7,2, não quer dizer que metade tirou menos que 7,2. Essa propriedade é da mediana.</p>
+<h3>Exemplo resolvido: média e mediana</h3>
+<p>A média de 2, 5, 8, 13, 14, 15, 20, 30, 46 e 47 é 200 ÷ 10 = 20. Se trocarmos o último valor por 207, a soma passa a 360 e a média a 36: um único valor extremo a quase dobrou. A mediana, nos dois casos, fica em (14 + 15) ÷ 2 = 14,5.</p>
+<p>Para achar a mediana, ordenamos os dados. Com número ímpar de valores, é o do meio: em 2, 5, 9, 15, 21, 26, 31, 44, 50 (n&nbsp;=&nbsp;9), é o 5º valor, 21. Com número par, é a média dos dois centrais: em 2, 5, 9, 15, 26, 31, 44, 50 (n&nbsp;=&nbsp;8), é (15 + 26) ÷ 2 = 20,5.</p>
+<p>A moda nem sempre representa a maioria. Em uma turma de 40 estudantes, 9 têm 160 cm, e essa é a moda. Mas 9 de 40 são apenas 22,5%: a maioria não tem 160 cm. Só seria a maioria se mais de 20 dos 40 tivessem essa altura.</p>
+<h3>Dispersão</h3>
+<ul>
+<li><strong>Amplitude:</strong> o maior valor menos o menor.</li>
+<li><strong>Variância (s²) e desvio padrão (s):</strong> medem o quanto os valores se afastam da média. Para uma amostra, divide-se por n − 1. O desvio padrão tem a mesma unidade dos dados (por exemplo, mmHg).</li>
+<li><strong>Coeficiente de variação (CV):</strong> desvio padrão ÷ média × 100. É a dispersão relativa, sem unidade, e permite comparar variáveis de escalas diferentes.</li>
+<li><strong>Intervalo interquartílico:</strong> os quartis dividem os dados ordenados em quatro partes. Q1 deixa 25% dos valores abaixo, Q2 é a mediana, e Q3 deixa 75% abaixo. O intervalo interquartílico vai de Q1 a Q3 e contém a metade central dos dados.</li>
+</ul>
+<h3>Exemplo resolvido: desvio padrão</h3>
+<p>Pressão sistólica (mmHg) de sete pessoas (dados fictícios): 110, 120, 120, 125, 130, 135, 180.</p>
+<div class="eq">Média = 920 ÷ 7 = 131,43<br>Mediana = 125 (o quarto valor)<br>Moda = 120<br>Amplitude = 180 − 110 = 70</div>
+<p>Para o desvio padrão, subtraímos a média de cada valor, elevamos ao quadrado e somamos: a soma dos quadrados é 3.135,7. Dividimos por n − 1 = 6, o que dá 522,6, e tiramos a raiz quadrada.</p>
+<div class="eq">DP = √(3.135,7 ÷ 6) = √522,6 = 22,86 mmHg</div>
+<p>Se tirarmos o valor 180, a média cai para 123,33 e a mediana para 122,5. A média mudou 8 mmHg por causa de um único valor; a mediana mudou pouco.</p>
+<h3>Aplicação clínica</h3>
+<ul>
+<li><strong>Variabilidade da glicemia:</strong> com um sensor que mede a glicose por 14 dias, o médico olha a média e o desvio padrão. Um paciente com 120 ± 42 mg/dL tem CV = 42 ÷ 120 × 100 = 35%. Uma meta de referência usada na prática é um CV abaixo de 36%, de modo que a glicemia está perto do limite da estabilidade.</li>
+<li><strong>Hemograma:</strong> o VCM é a média do tamanho das hemácias; o RDW expressa a variação desse tamanho (anisocitose, quando está alto). Um é medida de tendência central e o outro, de dispersão.</li>
+<li><strong>Valores de referência:</strong> se o exame tem distribuição normal, a faixa de referência costuma ser a média ± 2 desvios padrão, que contém cerca de 95% da população saudável. Se a distribuição não é normal, usam-se a mediana e os percentis 2,5 e 97,5.</li>
+</ul>
+<h3>Normalidade</h3>
+<p>Uma distribuição normal (de Gauss) é simétrica, em forma de sino. Média, mediana e moda coincidem no centro, 50% dos valores ficam abaixo da média e 50% acima, e a curva abriga toda a população. Muitas medidas biológicas se aproximam dessa forma. A razão é que, quando vários fatores independentes atuam sobre uma mesma variável e seus efeitos se somam, a distribuição resultante é aproximadamente normal. Pense em 150 pães feitos pela mesma receita de 500 g: pequenas variações ao acaso na farinha, no leite, no fermento e na temperatura fazem uns pesarem um pouco mais e outros um pouco menos, e os pesos desenham um sino em torno de 500 g.</p>
+<p>Para avaliar se os dados são normais, usamos o <strong>histograma</strong> e um <strong>teste de normalidade</strong> (Kolmogorov-Smirnov ou Shapiro-Wilk). O resultado define como apresentar os dados:</p>
+<table class="data">
+<thead><tr><th>Dados</th><th>Distribuição</th><th>Resumo</th></tr></thead>
+<tbody>
+<tr><th scope="row">Paramétricos</th><td>Simétrica, segue a curva normal</td><td>Média ± desvio padrão</td></tr>
+<tr><th scope="row">Não paramétricos</th><td>Assimétrica, não segue a curva normal</td><td>Mediana (intervalo interquartílico, 25% a 75%)</td></tr>
+</tbody></table>
+<h3>Exercício 1</h3>
+<p>A renda mensal de cinco pessoas é 1.500, 1.800, 2.000, 2.200 e 30.000 reais. Que medida resume melhor o "valor típico"?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>A média é (1.500 + 1.800 + 2.000 + 2.200 + 30.000) ÷ 5 = 7.500 reais, bem acima do que quatro das cinco pessoas ganham. A mediana é 2.000 reais, e descreve melhor o valor típico. Para variáveis assimétricas, como a renda, use a mediana e os quartis.</p>
+</div></details>
+<h3>Exercício 2</h3>
+<p>Em uma turma de medicina, o peso corporal tem média de 65 kg e desvio padrão de 5 kg, e segue uma distribuição normal. Em que faixa de peso estão 68% e 95% da turma? E em uma disciplina com média 7,5 e desvio padrão 1,2, em que faixa de notas estão 68% da turma?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Pela regra empírica, cerca de 68% ficam em média ± 1 DP, ou seja, entre 60 e 70 kg; cerca de 95% ficam em média ± 2 DP, entre 55 e 75 kg; e cerca de 99,7% ficam entre 50 e 80 kg. Para as notas, 68% estão entre 7,5 − 1,2 = 6,3 e 7,5 + 1,2 = 8,7.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">Descriptive analysis summarises the data before any test. For qualitative variables, the frequency distribution is used, absolute and relative. For quantitative variables, we need two numbers: one that says where the values are (central tendency) and another that says how spread out they are (dispersion).</p>
+<h3>Central tendency</h3>
+<ul>
+<li><strong>Mean:</strong> sum of the values divided by their number. It is sensitive to extreme values. The sample mean is written x̄ and estimates the population mean, μ.</li>
+<li><strong>Median:</strong> the middle value after sorting. Half the values lie below it and half above. It is hardly affected by extremes.</li>
+<li><strong>Mode:</strong> the most frequent value.</li>
+</ul>
+<p>Beware of the idea that the mean splits the class into two equal halves: if the class's mean mark is 7.2, it does not mean that half scored below 7.2. That property belongs to the median.</p>
+<h3>Worked example: mean and median</h3>
+<p>The mean of 2, 5, 8, 13, 14, 15, 20, 30, 46 and 47 is 200 ÷ 10 = 20. If we replace the last value with 207, the sum becomes 360 and the mean 36: a single extreme value almost doubled it. The median, in both cases, stays at (14 + 15) ÷ 2 = 14.5.</p>
+<p>To find the median, we sort the data. With an odd number of values it is the middle one: in 2, 5, 9, 15, 21, 26, 31, 44, 50 (n&nbsp;=&nbsp;9), it is the 5th value, 21. With an even number, it is the mean of the two central ones: in 2, 5, 9, 15, 26, 31, 44, 50 (n&nbsp;=&nbsp;8), it is (15 + 26) ÷ 2 = 20.5.</p>
+<p>The mode does not always represent the majority. In a class of 40 students, 9 are 160 cm tall, and that is the mode. But 9 of 40 is only 22.5%: most are not 160 cm. It would be the majority only if more than 20 of the 40 had that height.</p>
+<h3>Dispersion</h3>
+<ul>
+<li><strong>Range:</strong> the largest value minus the smallest.</li>
+<li><strong>Variance (s²) and standard deviation (s):</strong> measure how far values lie from the mean. For a sample, we divide by n − 1. The standard deviation has the same unit as the data (for example, mmHg).</li>
+<li><strong>Coefficient of variation (CV):</strong> standard deviation ÷ mean × 100. It is relative dispersion, unitless, and allows comparing variables on different scales.</li>
+<li><strong>Interquartile range:</strong> quartiles divide the sorted data into four parts. Q1 leaves 25% of values below, Q2 is the median, and Q3 leaves 75% below. The interquartile range goes from Q1 to Q3 and contains the central half of the data.</li>
+</ul>
+<h3>Worked example: standard deviation</h3>
+<p>Systolic pressure (mmHg) of seven people (fictional data): 110, 120, 120, 125, 130, 135, 180.</p>
+<div class="eq">Mean = 920 ÷ 7 = 131.43<br>Median = 125 (the fourth value)<br>Mode = 120<br>Range = 180 − 110 = 70</div>
+<p>For the standard deviation, we subtract the mean from each value, square the result and add them up: the sum of squares is 3,135.7. We divide by n − 1 = 6, which gives 522.6, and take the square root.</p>
+<div class="eq">SD = √(3,135.7 ÷ 6) = √522.6 = 22.86 mmHg</div>
+<p>If we remove the value 180, the mean falls to 123.33 and the median to 122.5. The mean changed by 8 mmHg because of one value; the median changed little.</p>
+<h3>Clinical application</h3>
+<ul>
+<li><strong>Glucose variability:</strong> with a sensor that measures glucose for 14 days, the physician looks at the mean and the standard deviation. A patient with 120 ± 42 mg/dL has CV = 42 ÷ 120 × 100 = 35%. A reference target used in practice is a CV below 36%, so the glucose is close to the limit of stability.</li>
+<li><strong>Blood count:</strong> MCV is the mean size of red blood cells; RDW expresses the variation in that size (anisocytosis, when high). One is a measure of central tendency and the other of dispersion.</li>
+<li><strong>Reference values:</strong> if a test has a normal distribution, the reference range is usually the mean ± 2 standard deviations, which contains about 95% of the healthy population. If the distribution is not normal, the median and the 2.5th and 97.5th percentiles are used.</li>
+</ul>
+<h3>Normality</h3>
+<p>A normal (Gaussian) distribution is symmetric, bell-shaped. Mean, median and mode coincide at the centre, 50% of values lie below the mean and 50% above, and the curve holds the whole population. Many biological measures come close to this shape. The reason is that, when several independent factors act on one variable and their effects add up, the resulting distribution is approximately normal. Think of 150 loaves made with the same 500 g recipe: small random variations in flour, milk, yeast and temperature make some weigh a little more and others a little less, and the weights draw a bell around 500 g.</p>
+<p>To assess whether data are normal, we use the <strong>histogram</strong> and a <strong>normality test</strong> (Kolmogorov-Smirnov or Shapiro-Wilk). The result defines how to present the data:</p>
+<table class="data">
+<thead><tr><th>Data</th><th>Distribution</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><th scope="row">Parametric</th><td>Symmetric, follows the normal curve</td><td>Mean ± standard deviation</td></tr>
+<tr><th scope="row">Non-parametric</th><td>Skewed, does not follow the normal curve</td><td>Median (interquartile range, 25% to 75%)</td></tr>
+</tbody></table>
+<h3>Exercise 1</h3>
+<p>The monthly income of five people is 1,500, 1,800, 2,000, 2,200 and 30,000 reais. Which measure best summarises the "typical value"?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>The mean is (1,500 + 1,800 + 2,000 + 2,200 + 30,000) ÷ 5 = 7,500 reais, far above what four of the five people earn. The median is 2,000 reais and describes the typical value better. For skewed variables, such as income, use the median and quartiles.</p>
+</div></details>
+<h3>Exercise 2</h3>
+<p>In a medical school class, body weight has a mean of 65 kg and a standard deviation of 5 kg, and follows a normal distribution. In what weight range are 68% and 95% of the class? And in a course with mean mark 7.5 and standard deviation 1.2, in what range of marks are 68% of the class?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>By the empirical rule, about 68% lie within mean ± 1 SD, that is, between 60 and 70 kg; about 95% lie within mean ± 2 SD, between 55 and 75 kg; and about 99.7% lie between 50 and 80 kg. For the marks, 68% are between 7.5 − 1.2 = 6.3 and 7.5 + 1.2 = 8.7.</p>
+</div></details>
+</div>
+</section><section class="topic" id="hipoteses-erros" aria-labelledby="hipoteses-erros-h">
+<h2 id="hipoteses-erros-h"><span class="n"><span data-l="pt">Tópico 17</span><span data-l="en">Topic 17</span></span><span data-l="pt">Tipos de hipóteses e erros tipo I e II</span><span data-l="en">Types of hypotheses and type I and II errors</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">Um teste estatístico começa por duas hipóteses. A decisão que ele ajuda a tomar pode estar certa ou errada, e há dois tipos de erro.</p>
+<h3>Hipóteses</h3>
+<ul>
+<li><strong>Hipótese nula (H<sub>0</sub>):</strong> não há diferença nem efeito. É o ponto de partida.</li>
+<li><strong>Hipótese alternativa (H<sub>1</sub>):</strong> há diferença ou efeito. Pode ser <em>bilateral</em> (o efeito pode ir para qualquer lado) ou <em>unilateral</em> (só em um sentido, definido antes de ver os dados).</li>
+</ul>
+<h3>Os dois erros</h3>
+<table class="data">
+<thead><tr><td></td><th>Na realidade, H<sub>0</sub> é verdadeira (não há efeito)</th><th>Na realidade, H<sub>0</sub> é falsa (há efeito)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Decido que há efeito</th><td>Erro tipo I (falso positivo), probabilidade α</td><td>Acerto, probabilidade 1 − β (poder)</td></tr>
+<tr><th scope="row">Decido que não há efeito</th><td>Acerto</td><td>Erro tipo II (falso negativo), probabilidade β</td></tr>
+</tbody></table>
+<p>Por convenção, α costuma ser fixado em 5% (0,05), e o poder desejado em 80% ou 90%. O poder aumenta com o tamanho da amostra e com o tamanho do efeito.</p>
+<h3>Exemplo resolvido</h3>
+<p>Para um novo anti-hipertensivo, H<sub>0</sub> é "o medicamento não reduz a pressão mais do que o placebo". Um erro tipo I é concluir que ele funciona quando não funciona: o paciente receberia um remédio inútil. Um erro tipo II é concluir que ele não funciona quando funciona: um tratamento útil seria descartado.</p>
+<p>Há ainda o problema dos testes múltiplos. Com α = 0,05, a chance de um falso positivo em um teste é 5%. Se fizermos 20 testes independentes, em que nenhum efeito é real, a chance de pelo menos um falso positivo é:</p>
+<div class="eq">1 − 0,95<sup>20</sup> = 1 − 0,3585 = 0,6415 (cerca de 64%)</div>
+<h3>Exercício</h3>
+<p>Um estudo pequeno, com 12 pessoas por grupo, não encontrou diferença significativa (p&nbsp;=&nbsp;0,20) entre um medicamento e o placebo. Isso prova que o medicamento não funciona?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Não. Falta de evidência não é evidência de ausência. Com poucas pessoas, o estudo tem pouco poder e a chance de erro tipo II é alta: um efeito real pode passar despercebido. A conclusão honesta é "este estudo não foi capaz de detectar uma diferença". O intervalo de confiança, visto adiante, mostra quais efeitos ainda são compatíveis com os dados.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">A statistical test starts from two hypotheses. The decision it helps to make can be right or wrong, and there are two kinds of error.</p>
+<h3>Hypotheses</h3>
+<ul>
+<li><strong>Null hypothesis (H<sub>0</sub>):</strong> there is no difference or effect. It is the starting point.</li>
+<li><strong>Alternative hypothesis (H<sub>1</sub>):</strong> there is a difference or effect. It can be <em>two-sided</em> (the effect may go either way) or <em>one-sided</em> (in one direction only, defined before seeing the data).</li>
+</ul>
+<h3>The two errors</h3>
+<table class="data">
+<thead><tr><td></td><th>In reality, H<sub>0</sub> is true (no effect)</th><th>In reality, H<sub>0</sub> is false (there is an effect)</th></tr></thead>
+<tbody>
+<tr><th scope="row">I decide there is an effect</th><td>Type I error (false positive), probability α</td><td>Correct, probability 1 − β (power)</td></tr>
+<tr><th scope="row">I decide there is no effect</th><td>Correct</td><td>Type II error (false negative), probability β</td></tr>
+</tbody></table>
+<p>By convention, α is usually set at 5% (0.05), and the desired power at 80% or 90%. Power increases with sample size and with effect size.</p>
+<h3>Worked example</h3>
+<p>For a new antihypertensive, H<sub>0</sub> is "the drug does not lower pressure more than placebo". A type I error is concluding that it works when it does not: the patient would receive a useless drug. A type II error is concluding that it does not work when it does: a useful treatment would be discarded.</p>
+<p>There is also the problem of multiple tests. With α = 0.05, the chance of a false positive in one test is 5%. If we run 20 independent tests in which no effect is real, the chance of at least one false positive is:</p>
+<div class="eq">1 − 0.95<sup>20</sup> = 1 − 0.3585 = 0.6415 (about 64%)</div>
+<h3>Exercise</h3>
+<p>A small study, with 12 people per group, found no significant difference (p&nbsp;=&nbsp;0.20) between a drug and placebo. Does this prove that the drug does not work?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>No. Absence of evidence is not evidence of absence. With few people, the study has low power and the chance of a type II error is high: a real effect can go unnoticed. The honest conclusion is "this study was not able to detect a difference". The confidence interval, seen later, shows which effects are still compatible with the data.</p>
+</div></details>
+</div>
+</section><section class="topic" id="valor-z" aria-labelledby="valor-z-h">
+<h2 id="valor-z-h"><span class="n"><span data-l="pt">Tópico 18</span><span data-l="en">Topic 18</span></span><span data-l="pt">Valor Z e gráficos em bioestatística</span><span data-l="en">The Z value and charts in biostatistics</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">O valor Z diz a que distância da média, medida em desvios padrão, está uma observação. É uma régua comum para comparar coisas medidas em unidades diferentes.</p>
+<div class="eq">z&nbsp;=&nbsp;(valor − média) ÷ desvio padrão</div>
+<h3>A curva normal e a regra 68-95-99,7</h3>
+<figure class="fig"><svg viewBox="0 0 480 280" role="img" aria-labelledby="nptt nptd" xmlns="http://www.w3.org/2000/svg"><title id="nptt">Curva normal e a regra 68-95-99,7</title><desc id="nptd">Curva normal em forma de sino. Cerca de 68% dos valores ficam a menos de 1 desvio padrão da média, 95% a menos de 2 e 99,7% a menos de 3.</desc><path d="M54.0,226.0 L54.0,224.6 60.2,224.1 66.4,223.4 72.6,222.6 78.8,221.6 85.0,220.3 91.2,218.7 97.4,216.8 103.6,214.4 109.8,211.7 116.0,208.4 122.2,204.6 128.4,200.3 134.6,195.4 140.8,189.9 147.0,183.8 153.2,177.2 159.4,170.2 165.6,162.7 171.8,155.0 178.0,147.2 184.2,139.3 190.4,131.6 196.6,124.2 202.8,117.4 209.0,111.3 215.2,106.0 221.4,101.7 227.6,98.6 233.8,96.6 240.0,96.0 246.2,96.6 252.4,98.6 258.6,101.7 264.8,106.0 271.0,111.3 277.2,117.4 283.4,124.2 289.6,131.6 295.8,139.3 302.0,147.2 308.2,155.0 314.4,162.7 320.6,170.2 326.8,177.2 333.0,183.8 339.2,189.9 345.4,195.4 351.6,200.3 357.8,204.6 364.0,208.4 370.2,211.7 376.4,214.4 382.6,216.8 388.8,218.7 395.0,220.3 401.2,221.6 407.4,222.6 413.6,223.4 419.8,224.1 426.0,224.6 L426.0,226.0 Z" fill="#CFDDEF"/><path d="M116.0,226.0 L116.0,208.4 120.1,205.9 124.3,203.2 128.4,200.3 132.5,197.1 136.7,193.6 140.8,189.9 144.9,185.9 149.1,181.7 153.2,177.2 157.3,172.6 161.5,167.7 165.6,162.7 169.7,157.6 173.9,152.4 178.0,147.2 182.1,141.9 186.3,136.7 190.4,131.6 194.5,126.7 198.7,121.9 202.8,117.4 206.9,113.2 211.1,109.4 215.2,106.0 219.3,103.0 223.5,100.5 227.6,98.6 231.7,97.2 235.9,96.3 240.0,96.0 244.1,96.3 248.3,97.2 252.4,98.6 256.5,100.5 260.7,103.0 264.8,106.0 268.9,109.4 273.1,113.2 277.2,117.4 281.3,121.9 285.5,126.7 289.6,131.6 293.7,136.7 297.9,141.9 302.0,147.2 306.1,152.4 310.3,157.6 314.4,162.7 318.5,167.7 322.7,172.6 326.8,177.2 330.9,181.7 335.1,185.9 339.2,189.9 343.3,193.6 347.5,197.1 351.6,200.3 355.7,203.2 359.9,205.9 364.0,208.4 L364.0,226.0 Z" fill="#8FB0DB"/><path d="M178.0,226.0 L178.0,147.2 180.1,144.5 182.1,141.9 184.2,139.3 186.3,136.7 188.3,134.1 190.4,131.6 192.5,129.1 194.5,126.7 196.6,124.2 198.7,121.9 200.7,119.6 202.8,117.4 204.9,115.3 206.9,113.2 209.0,111.3 211.1,109.4 213.1,107.7 215.2,106.0 217.3,104.5 219.3,103.0 221.4,101.7 223.5,100.5 225.5,99.5 227.6,98.6 229.7,97.8 231.7,97.2 233.8,96.6 235.9,96.3 237.9,96.1 240.0,96.0 242.1,96.1 244.1,96.3 246.2,96.6 248.3,97.2 250.3,97.8 252.4,98.6 254.5,99.5 256.5,100.5 258.6,101.7 260.7,103.0 262.7,104.5 264.8,106.0 266.9,107.7 268.9,109.4 271.0,111.3 273.1,113.2 275.1,115.3 277.2,117.4 279.3,119.6 281.3,121.9 283.4,124.2 285.5,126.7 287.5,129.1 289.6,131.6 291.7,134.1 293.7,136.7 295.8,139.3 297.9,141.9 299.9,144.5 302.0,147.2 L302.0,226.0 Z" fill="#3A6FB7"/><polyline points="16.8,225.8 20.5,225.8 24.2,225.7 28.0,225.6 31.7,225.5 35.4,225.4 39.1,225.3 42.8,225.2 46.6,225.0 50.3,224.8 54.0,224.6 57.7,224.3 61.4,223.9 65.2,223.6 68.9,223.1 72.6,222.6 76.3,222.0 80.0,221.3 83.8,220.6 87.5,219.7 91.2,218.7 94.9,217.6 98.6,216.3 102.4,214.9 106.1,213.4 109.8,211.7 113.5,209.8 117.2,207.7 121.0,205.4 124.7,202.9 128.4,200.3 132.1,197.4 135.8,194.3 139.6,191.0 143.3,187.5 147.0,183.8 150.7,179.9 154.4,175.8 158.2,171.6 161.9,167.2 165.6,162.7 169.3,158.1 173.0,153.4 176.8,148.7 180.5,144.0 184.2,139.3 187.9,134.6 191.6,130.1 195.4,125.7 199.1,121.4 202.8,117.4 206.5,113.6 210.2,110.1 214.0,107.0 217.7,104.2 221.4,101.7 225.1,99.7 228.8,98.1 232.6,96.9 236.3,96.2 240.0,96.0 243.7,96.2 247.4,96.9 251.2,98.1 254.9,99.7 258.6,101.7 262.3,104.2 266.0,107.0 269.8,110.1 273.5,113.6 277.2,117.4 280.9,121.4 284.6,125.7 288.4,130.1 292.1,134.6 295.8,139.3 299.5,144.0 303.2,148.7 307.0,153.4 310.7,158.1 314.4,162.7 318.1,167.2 321.8,171.6 325.6,175.8 329.3,179.9 333.0,183.8 336.7,187.5 340.4,191.0 344.2,194.3 347.9,197.4 351.6,200.3 355.3,202.9 359.0,205.4 362.8,207.7 366.5,209.8 370.2,211.7 373.9,213.4 377.6,214.9 381.4,216.3 385.1,217.6 388.8,218.7 392.5,219.7 396.2,220.6 400.0,221.3 403.7,222.0 407.4,222.6 411.1,223.1 414.8,223.6 418.6,223.9 422.3,224.3 426.0,224.6 429.7,224.8 433.4,225.0 437.2,225.2 440.9,225.3 444.6,225.4 448.3,225.5 452.0,225.6 455.8,225.7 459.5,225.8 463.2,225.8" fill="none" stroke="#132A33" stroke-width="2"/><line x1="10.6" x2="469.4" y1="226.0" y2="226.0" stroke="#132A33" stroke-width="1"/><line x1="240.0" x2="240.0" y1="226.0" y2="96.0" stroke="#132A33" stroke-width="1" stroke-dasharray="3 3"/><path d="M178.0,36 V30 H302.0 V36" fill="none" stroke="#4B5E66" stroke-width="1.5"/><text x="240.0" y="24" text-anchor="middle">68% dos valores</text><path d="M116.0,60 V54 H364.0 V60" fill="none" stroke="#4B5E66" stroke-width="1.5"/><text x="240.0" y="48" text-anchor="middle">95% dos valores</text><path d="M54.0,84 V78 H426.0 V84" fill="none" stroke="#4B5E66" stroke-width="1.5"/><text x="240.0" y="72" text-anchor="middle">99,7% dos valores</text><line x1="54.0" x2="54.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="54.0" y="248.0" text-anchor="middle">−3</text><line x1="116.0" x2="116.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="116.0" y="248.0" text-anchor="middle">−2</text><line x1="178.0" x2="178.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="178.0" y="248.0" text-anchor="middle">−1</text><line x1="240.0" x2="240.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="240.0" y="248.0" text-anchor="middle">0</text><line x1="302.0" x2="302.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="302.0" y="248.0" text-anchor="middle">+1</text><line x1="364.0" x2="364.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="364.0" y="248.0" text-anchor="middle">+2</text><line x1="426.0" x2="426.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="426.0" y="248.0" text-anchor="middle">+3</text><text class="muted" x="240.0" y="272.0" text-anchor="middle">Distância da média, em desvios padrão (z)</text></svg><figcaption>A área sob a curva representa todos os valores. As faixas mais escuras são as mais próximas da média.</figcaption></figure>
+<p>Em uma distribuição normal, cerca de 68% dos valores ficam entre z&nbsp;=&nbsp;−1 e z&nbsp;=&nbsp;+1; cerca de 95% ficam entre −2 e +2; e cerca de 99,7% ficam entre −3 e +3. O valor exato que deixa 95% no centro é z&nbsp;=&nbsp;1,96, e é ele que usaremos nos intervalos de confiança.</p>
+<h3>Exemplo resolvido</h3>
+<p>Em uma população, a pressão sistólica tem média 120 mmHg e desvio padrão 10 mmHg. Qual é o z de uma pessoa com 140 mmHg, e que fração da população tem pressão maior?</p>
+<div class="eq">z&nbsp;=&nbsp;(140 − 120) ÷ 10 = 2,0<br>Fração acima de z&nbsp;=&nbsp;2: 0,0228, ou cerca de 2,3%</div>
+<h3>Exercício</h3>
+<p>Uma pessoa tem pressão sistólica de 135 mmHg (média 120, DP 10) e colesterol total de 230 mg/dL (média 200, DP 25). Qual dos dois valores é mais incomum para a população?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Pressão: z&nbsp;=&nbsp;(135 − 120) ÷ 10 = 1,5. Colesterol: z&nbsp;=&nbsp;(230 − 200) ÷ 25 = 1,2. O valor da pressão está mais longe da média, em desvios padrão, e é, portanto, o mais incomum. Sem o z, comparar mmHg com mg/dL não seria possível.</p>
+</div></details>
+<h3>Escolhendo o gráfico</h3>
+<table class="data">
+<thead><tr><th>Quero mostrar</th><th>Gráfico</th></tr></thead>
+<tbody>
+<tr><th scope="row">Categorias e suas frequências</th><td>Barras</td></tr>
+<tr><th scope="row">A forma da distribuição de uma variável contínua</th><td>Histograma</td></tr>
+<tr><th scope="row">Mediana, quartis e valores extremos; comparar grupos</th><td>Boxplot</td></tr>
+<tr><th scope="row">Relação entre duas variáveis contínuas</th><td>Dispersão</td></tr>
+<tr><th scope="row">Mudança ao longo do tempo</th><td>Linhas</td></tr>
+</tbody></table>
+<p class="note"><strong>Cuidado.</strong> Gráficos de pizza e eixos cortados dificultam a leitura e podem enganar. Em dúvida, prefira barras alinhadas a partir do zero.</p>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">The Z value tells how far an observation is from the mean, measured in standard deviations. It is a common ruler for comparing things measured in different units.</p>
+<div class="eq">z&nbsp;=&nbsp;(value − mean) ÷ standard deviation</div>
+<h3>The normal curve and the 68-95-99.7 rule</h3>
+<figure class="fig"><svg viewBox="0 0 480 280" role="img" aria-labelledby="nent nend" xmlns="http://www.w3.org/2000/svg"><title id="nent">Normal curve and the 68-95-99.7 rule</title><desc id="nend">Bell-shaped normal curve. About 68% of values lie within 1 standard deviation of the mean, 95% within 2 and 99.7% within 3.</desc><path d="M54.0,226.0 L54.0,224.6 60.2,224.1 66.4,223.4 72.6,222.6 78.8,221.6 85.0,220.3 91.2,218.7 97.4,216.8 103.6,214.4 109.8,211.7 116.0,208.4 122.2,204.6 128.4,200.3 134.6,195.4 140.8,189.9 147.0,183.8 153.2,177.2 159.4,170.2 165.6,162.7 171.8,155.0 178.0,147.2 184.2,139.3 190.4,131.6 196.6,124.2 202.8,117.4 209.0,111.3 215.2,106.0 221.4,101.7 227.6,98.6 233.8,96.6 240.0,96.0 246.2,96.6 252.4,98.6 258.6,101.7 264.8,106.0 271.0,111.3 277.2,117.4 283.4,124.2 289.6,131.6 295.8,139.3 302.0,147.2 308.2,155.0 314.4,162.7 320.6,170.2 326.8,177.2 333.0,183.8 339.2,189.9 345.4,195.4 351.6,200.3 357.8,204.6 364.0,208.4 370.2,211.7 376.4,214.4 382.6,216.8 388.8,218.7 395.0,220.3 401.2,221.6 407.4,222.6 413.6,223.4 419.8,224.1 426.0,224.6 L426.0,226.0 Z" fill="#CFDDEF"/><path d="M116.0,226.0 L116.0,208.4 120.1,205.9 124.3,203.2 128.4,200.3 132.5,197.1 136.7,193.6 140.8,189.9 144.9,185.9 149.1,181.7 153.2,177.2 157.3,172.6 161.5,167.7 165.6,162.7 169.7,157.6 173.9,152.4 178.0,147.2 182.1,141.9 186.3,136.7 190.4,131.6 194.5,126.7 198.7,121.9 202.8,117.4 206.9,113.2 211.1,109.4 215.2,106.0 219.3,103.0 223.5,100.5 227.6,98.6 231.7,97.2 235.9,96.3 240.0,96.0 244.1,96.3 248.3,97.2 252.4,98.6 256.5,100.5 260.7,103.0 264.8,106.0 268.9,109.4 273.1,113.2 277.2,117.4 281.3,121.9 285.5,126.7 289.6,131.6 293.7,136.7 297.9,141.9 302.0,147.2 306.1,152.4 310.3,157.6 314.4,162.7 318.5,167.7 322.7,172.6 326.8,177.2 330.9,181.7 335.1,185.9 339.2,189.9 343.3,193.6 347.5,197.1 351.6,200.3 355.7,203.2 359.9,205.9 364.0,208.4 L364.0,226.0 Z" fill="#8FB0DB"/><path d="M178.0,226.0 L178.0,147.2 180.1,144.5 182.1,141.9 184.2,139.3 186.3,136.7 188.3,134.1 190.4,131.6 192.5,129.1 194.5,126.7 196.6,124.2 198.7,121.9 200.7,119.6 202.8,117.4 204.9,115.3 206.9,113.2 209.0,111.3 211.1,109.4 213.1,107.7 215.2,106.0 217.3,104.5 219.3,103.0 221.4,101.7 223.5,100.5 225.5,99.5 227.6,98.6 229.7,97.8 231.7,97.2 233.8,96.6 235.9,96.3 237.9,96.1 240.0,96.0 242.1,96.1 244.1,96.3 246.2,96.6 248.3,97.2 250.3,97.8 252.4,98.6 254.5,99.5 256.5,100.5 258.6,101.7 260.7,103.0 262.7,104.5 264.8,106.0 266.9,107.7 268.9,109.4 271.0,111.3 273.1,113.2 275.1,115.3 277.2,117.4 279.3,119.6 281.3,121.9 283.4,124.2 285.5,126.7 287.5,129.1 289.6,131.6 291.7,134.1 293.7,136.7 295.8,139.3 297.9,141.9 299.9,144.5 302.0,147.2 L302.0,226.0 Z" fill="#3A6FB7"/><polyline points="16.8,225.8 20.5,225.8 24.2,225.7 28.0,225.6 31.7,225.5 35.4,225.4 39.1,225.3 42.8,225.2 46.6,225.0 50.3,224.8 54.0,224.6 57.7,224.3 61.4,223.9 65.2,223.6 68.9,223.1 72.6,222.6 76.3,222.0 80.0,221.3 83.8,220.6 87.5,219.7 91.2,218.7 94.9,217.6 98.6,216.3 102.4,214.9 106.1,213.4 109.8,211.7 113.5,209.8 117.2,207.7 121.0,205.4 124.7,202.9 128.4,200.3 132.1,197.4 135.8,194.3 139.6,191.0 143.3,187.5 147.0,183.8 150.7,179.9 154.4,175.8 158.2,171.6 161.9,167.2 165.6,162.7 169.3,158.1 173.0,153.4 176.8,148.7 180.5,144.0 184.2,139.3 187.9,134.6 191.6,130.1 195.4,125.7 199.1,121.4 202.8,117.4 206.5,113.6 210.2,110.1 214.0,107.0 217.7,104.2 221.4,101.7 225.1,99.7 228.8,98.1 232.6,96.9 236.3,96.2 240.0,96.0 243.7,96.2 247.4,96.9 251.2,98.1 254.9,99.7 258.6,101.7 262.3,104.2 266.0,107.0 269.8,110.1 273.5,113.6 277.2,117.4 280.9,121.4 284.6,125.7 288.4,130.1 292.1,134.6 295.8,139.3 299.5,144.0 303.2,148.7 307.0,153.4 310.7,158.1 314.4,162.7 318.1,167.2 321.8,171.6 325.6,175.8 329.3,179.9 333.0,183.8 336.7,187.5 340.4,191.0 344.2,194.3 347.9,197.4 351.6,200.3 355.3,202.9 359.0,205.4 362.8,207.7 366.5,209.8 370.2,211.7 373.9,213.4 377.6,214.9 381.4,216.3 385.1,217.6 388.8,218.7 392.5,219.7 396.2,220.6 400.0,221.3 403.7,222.0 407.4,222.6 411.1,223.1 414.8,223.6 418.6,223.9 422.3,224.3 426.0,224.6 429.7,224.8 433.4,225.0 437.2,225.2 440.9,225.3 444.6,225.4 448.3,225.5 452.0,225.6 455.8,225.7 459.5,225.8 463.2,225.8" fill="none" stroke="#132A33" stroke-width="2"/><line x1="10.6" x2="469.4" y1="226.0" y2="226.0" stroke="#132A33" stroke-width="1"/><line x1="240.0" x2="240.0" y1="226.0" y2="96.0" stroke="#132A33" stroke-width="1" stroke-dasharray="3 3"/><path d="M178.0,36 V30 H302.0 V36" fill="none" stroke="#4B5E66" stroke-width="1.5"/><text x="240.0" y="24" text-anchor="middle">68% of values</text><path d="M116.0,60 V54 H364.0 V60" fill="none" stroke="#4B5E66" stroke-width="1.5"/><text x="240.0" y="48" text-anchor="middle">95% of values</text><path d="M54.0,84 V78 H426.0 V84" fill="none" stroke="#4B5E66" stroke-width="1.5"/><text x="240.0" y="72" text-anchor="middle">99.7% of values</text><line x1="54.0" x2="54.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="54.0" y="248.0" text-anchor="middle">−3</text><line x1="116.0" x2="116.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="116.0" y="248.0" text-anchor="middle">−2</text><line x1="178.0" x2="178.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="178.0" y="248.0" text-anchor="middle">−1</text><line x1="240.0" x2="240.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="240.0" y="248.0" text-anchor="middle">0</text><line x1="302.0" x2="302.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="302.0" y="248.0" text-anchor="middle">+1</text><line x1="364.0" x2="364.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="364.0" y="248.0" text-anchor="middle">+2</text><line x1="426.0" x2="426.0" y1="226.0" y2="231.0" stroke="#132A33"/><text x="426.0" y="248.0" text-anchor="middle">+3</text><text class="muted" x="240.0" y="272.0" text-anchor="middle">Distance from the mean, in standard deviations (z)</text></svg><figcaption>The area under the curve represents all values. Darker bands are closer to the mean.</figcaption></figure>
+<p>In a normal distribution, about 68% of values lie between z&nbsp;=&nbsp;−1 and z&nbsp;=&nbsp;+1; about 95% lie between −2 and +2; and about 99.7% lie between −3 and +3. The exact value that leaves 95% in the centre is z&nbsp;=&nbsp;1.96, and it is the one we will use in confidence intervals.</p>
+<h3>Worked example</h3>
+<p>In a population, systolic pressure has mean 120 mmHg and standard deviation 10 mmHg. What is the z of a person with 140 mmHg, and what fraction of the population has higher pressure?</p>
+<div class="eq">z&nbsp;=&nbsp;(140 − 120) ÷ 10 = 2.0<br>Fraction above z&nbsp;=&nbsp;2: 0.0228, or about 2.3%</div>
+<h3>Exercise</h3>
+<p>A person has systolic pressure of 135 mmHg (mean 120, SD 10) and total cholesterol of 230 mg/dL (mean 200, SD 25). Which of the two values is more unusual for the population?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>Pressure: z&nbsp;=&nbsp;(135 − 120) ÷ 10 = 1.5. Cholesterol: z&nbsp;=&nbsp;(230 − 200) ÷ 25 = 1.2. The pressure value is farther from the mean, in standard deviations, and is therefore the more unusual. Without z, comparing mmHg with mg/dL would not be possible.</p>
+</div></details>
+<h3>Choosing the chart</h3>
+<table class="data">
+<thead><tr><th>I want to show</th><th>Chart</th></tr></thead>
+<tbody>
+<tr><th scope="row">Categories and their frequencies</th><td>Bars</td></tr>
+<tr><th scope="row">The shape of the distribution of a continuous variable</th><td>Histogram</td></tr>
+<tr><th scope="row">Median, quartiles and extreme values; comparing groups</th><td>Boxplot</td></tr>
+<tr><th scope="row">Relationship between two continuous variables</th><td>Scatter plot</td></tr>
+<tr><th scope="row">Change over time</th><td>Lines</td></tr>
+</tbody></table>
+<p class="note"><strong>Watch out.</strong> Pie charts and truncated axes make reading harder and can mislead. When in doubt, prefer aligned bars starting from zero.</p>
+</div>
+</section><section class="topic" id="pressao-arterial" aria-labelledby="pressao-arterial-h">
+<h2 id="pressao-arterial-h"><span class="n"><span data-l="pt">Tópico 19</span><span data-l="en">Topic 19</span></span><span data-l="pt">Dinâmica da pressão arterial e normalidade na prática</span><span data-l="en">Blood pressure activity and normality in practice</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="note"><strong>Versão provisória.</strong> O texto abaixo usa os exemplos e a atividade de normalidade com dados das turmas. O roteiro da dinâmica de pressão arterial propriamente dita [por exemplo, a comparação entre medidas no início e no fim da aula] ainda precisa ser confirmado com o professor.</p>
+<p class="lead">Na prática, a pergunta é: estes dados são normais? A resposta decide como resumi-los. Vale olhar o histograma, calcular média, mediana e desvio padrão, e comparar.</p>
+<h3>Exemplo 1: pressão sistólica de 113 homens</h3>
+<p>Em uma amostra de 113 homens, a média da pressão sistólica foi 123,6 mmHg, o desvio padrão foi 12,9 mmHg e a mediana foi 123,0 mmHg. O histograma tem a forma de um sino, e a média e a mediana praticamente coincidem. Esses são os sinais de uma distribuição aproximadamente normal. Resumimos com média ± desvio padrão, e o coeficiente de variação é 12,9 ÷ 123,6 × 100 = 10,4%.</p>
+<h3>Exemplo 2: tempo de internação</h3>
+<p>Em um banco de 12.928 internações de pelo menos um dia, a média do tempo de permanência foi 4,3 dias, o desvio padrão foi 4,9 dias e a mediana foi 2 dias. O histograma tem uma cauda longa à direita: a maioria fica pouco tempo, e poucos ficam muito. Aqui a média engana, porque é puxada pelos casos longos, e o desvio padrão é maior que a própria média (um sinal clássico de assimetria). A mediana de 2 dias descreve melhor o paciente típico, e o resumo apropriado é a mediana com o intervalo interquartílico.</p>
+<h3>Atividade com os dados da turma</h3>
+<ol class="steps">
+<li>Reúna os dados da turma (por exemplo, idade, altura e peso) em uma planilha.</li>
+<li>Desenhe o histograma de cada variável e observe a forma.</li>
+<li>Calcule média, mediana e desvio padrão e compare.</li>
+<li>Aplique um teste de normalidade (Shapiro-Wilk).</li>
+<li>Escolha o resumo adequado: média e desvio padrão, ou mediana e intervalo interquartílico.</li>
+</ol>
+<p>Em geral, a idade de uma turma de graduação se concentra em uma faixa estreita, com alguns alunos mais velhos, e forma uma distribuição assimétrica. A altura costuma ser a variável que mais se aproxima do sino.</p>
+<h3>Exercício 1</h3>
+<p>Um exame tem distribuição normal na população saudável, com média 100 e desvio padrão 15. Qual é a faixa de referência (média ± 2 desvios padrão)? Que proporção de pessoas saudáveis fica fora dela?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>100 − 2 × 15 = 70 até 100 + 2 × 15 = 130. Cerca de 95% das pessoas saudáveis ficam dentro desse intervalo, e cerca de 5% ficam fora, 2,5% abaixo e 2,5% acima. Estar fora da faixa é raro, mas nada tem de anormal em ser raro: cinco entre cem saudáveis ficam de fora.</p>
+</div></details>
+<h3>Exercício 2</h3>
+<p>Uma pessoa mediu 142 mmHg em uma única consulta. Dá para concluir que ela tem hipertensão?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Não só com isso. Uma medida isolada reúne a variação entre pessoas, a variação do dia e o erro de medida. Para o diagnóstico, as diretrizes vigentes pedem medidas repetidas, em ocasiões diferentes e em condições adequadas. O valor de 142 é um sinal para investigar, não um diagnóstico.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="note"><strong>Provisional version.</strong> The text below uses the examples and the normality activity with class data. The script of the blood pressure activity itself [for example, comparing measurements at the start and at the end of the class] still needs to be confirmed with the professor.</p>
+<p class="lead">In practice the question is: are these data normal? The answer decides how to summarise them. It is worth looking at the histogram, calculating mean, median and standard deviation, and comparing.</p>
+<h3>Example 1: systolic pressure of 113 men</h3>
+<p>In a sample of 113 men, the mean systolic pressure was 123.6 mmHg, the standard deviation was 12.9 mmHg and the median was 123.0 mmHg. The histogram is bell-shaped, and mean and median practically coincide. These are the signs of an approximately normal distribution. We summarise with mean ± standard deviation, and the coefficient of variation is 12.9 ÷ 123.6 × 100 = 10.4%.</p>
+<h3>Example 2: length of hospital stay</h3>
+<p>In a database of 12,928 admissions of at least one day, mean length of stay was 4.3 days, the standard deviation was 4.9 days and the median was 2 days. The histogram has a long right tail: most stay briefly, and a few stay a long time. Here the mean misleads, because it is pulled by long stays, and the standard deviation is larger than the mean itself (a classic sign of skewness). The median of 2 days describes the typical patient better, and the appropriate summary is the median with the interquartile range.</p>
+<h3>Activity with the class data</h3>
+<ol class="steps">
+<li>Gather the class's data (for example age, height and weight) in a spreadsheet.</li>
+<li>Draw the histogram of each variable and observe its shape.</li>
+<li>Calculate mean, median and standard deviation and compare.</li>
+<li>Apply a normality test (Shapiro-Wilk).</li>
+<li>Choose the right summary: mean and standard deviation, or median and interquartile range.</li>
+</ol>
+<p>In general, the age of an undergraduate class is concentrated in a narrow band, with a few older students, and forms a skewed distribution. Height is usually the variable that comes closest to the bell.</p>
+<h3>Exercise 1</h3>
+<p>A test has a normal distribution in the healthy population, with mean 100 and standard deviation 15. What is the reference range (mean ± 2 standard deviations)? What proportion of healthy people falls outside it?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>100 − 2 × 15 = 70 up to 100 + 2 × 15 = 130. About 95% of healthy people fall within this interval, and about 5% fall outside, 2.5% below and 2.5% above. Being outside the range is rare, but there is nothing abnormal about being rare: five in a hundred healthy people fall outside.</p>
+</div></details>
+<h3>Exercise 2</h3>
+<p>A person measured 142 mmHg at a single visit. Can we conclude that they have hypertension?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>Not from this alone. A single measurement combines variation between people, variation over the day and measurement error. For diagnosis, current guidelines call for repeated measurements, on different occasions and under proper conditions. The value of 142 is a signal to investigate, not a diagnosis.</p>
+</div></details>
+</div>
+</section><section class="topic" id="valor-p" aria-labelledby="valor-p-h">
+<h2 id="valor-p-h"><span class="n"><span data-l="pt">Tópico 20</span><span data-l="en">Topic 20</span></span><span data-l="pt">Teste de hipóteses e valor-p</span><span data-l="en">Hypothesis testing and the p-value</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">O teste de hipóteses pergunta: se não houvesse efeito nenhum, com que frequência veríamos, só pelo acaso, um resultado tão distante do esperado quanto o que observamos? Essa frequência é o valor-p.</p>
+<h3>Os passos</h3>
+<ol class="steps">
+<li>Definir H<sub>0</sub> e H<sub>1</sub>, e fixar α (em geral, 0,05).</li>
+<li>Calcular a estatística do teste a partir dos dados.</li>
+<li>Obter o valor-p.</li>
+<li>Se p &lt; α, rejeitar H<sub>0</sub>; caso contrário, não rejeitar.</li>
+</ol>
+<h3>Exemplo resolvido</h3>
+<p>Em uma população de referência, a pressão sistólica média é 120 mmHg. Uma amostra de 36 pessoas de um bairro tem média 126 e DP 12. A diferença de 6 mmHg é só acaso?</p>
+<div class="eq">Erro padrão = 12 ÷ √36 = 2,0<br>t&nbsp;=&nbsp;(126 − 120) ÷ 2,0 = 3,0, com 35 graus de liberdade<br>p (bilateral) ≈ 0,005</div>
+<p>Se a média verdadeira do bairro fosse 120, só em cerca de 0,5% das amostras de 36 pessoas veríamos uma diferença tão grande ou maior, para cima ou para baixo. Como 0,005 é menor que 0,05, rejeitamos H<sub>0</sub>.</p>
+<h3>O que o valor-p não é</h3>
+<ul>
+<li>Não é a probabilidade de H<sub>0</sub> ser verdadeira.</li>
+<li>Não mede o tamanho nem a importância clínica do efeito.</li>
+<li>Não é uma prova: p&nbsp;=&nbsp;0,049 e p&nbsp;=&nbsp;0,051 contam praticamente a mesma história.</li>
+</ul>
+<h3>Exercício</h3>
+<p>Em um estudo com 20.000 pessoas, uma diferença de 0,5 mmHg entre dois grupos teve p muito pequeno. Isso significa que o tratamento é importante?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Não necessariamente. Com amostras muito grandes, diferenças minúsculas se tornam "estatisticamente significativas". Uma redução de 0,5 mmHg não tem relevância clínica. Significância estatística responde "isso é acaso?"; relevância clínica responde "isso importa para o paciente?". Para saber o tamanho do efeito, olhamos a diferença em si e o seu intervalo de confiança.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">Hypothesis testing asks: if there were no effect at all, how often would we see, by chance alone, a result as far from expected as the one we observed? That frequency is the p-value.</p>
+<h3>The steps</h3>
+<ol class="steps">
+<li>Define H<sub>0</sub> and H<sub>1</sub>, and set α (usually 0.05).</li>
+<li>Calculate the test statistic from the data.</li>
+<li>Obtain the p-value.</li>
+<li>If p &lt; α, reject H<sub>0</sub>; otherwise, do not reject.</li>
+</ol>
+<h3>Worked example</h3>
+<p>In a reference population, mean systolic pressure is 120 mmHg. A sample of 36 people from a neighbourhood has mean 126 and SD 12. Is the 6 mmHg difference just chance?</p>
+<div class="eq">Standard error = 12 ÷ √36 = 2.0<br>t&nbsp;=&nbsp;(126 − 120) ÷ 2.0 = 3.0, with 35 degrees of freedom<br>p (two-sided) ≈ 0.005</div>
+<p>If the neighbourhood's true mean were 120, only in about 0.5% of samples of 36 people would we see a difference this large or larger, upward or downward. Since 0.005 is smaller than 0.05, we reject H<sub>0</sub>.</p>
+<h3>What the p-value is not</h3>
+<ul>
+<li>It is not the probability that H<sub>0</sub> is true.</li>
+<li>It does not measure the size or clinical importance of the effect.</li>
+<li>It is not proof: p&nbsp;=&nbsp;0.049 and p&nbsp;=&nbsp;0.051 tell practically the same story.</li>
+</ul>
+<h3>Exercise</h3>
+<p>In a study with 20,000 people, a 0.5 mmHg difference between two groups had a very small p. Does that mean the treatment is important?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>Not necessarily. With very large samples, tiny differences become "statistically significant". A 0.5 mmHg reduction has no clinical relevance. Statistical significance answers "is this chance?"; clinical relevance answers "does this matter for the patient?". To know the size of the effect, we look at the difference itself and its confidence interval.</p>
+</div></details>
+</div>
+</section><section class="topic" id="intervalo-confianca" aria-labelledby="intervalo-confianca-h">
+<h2 id="intervalo-confianca-h"><span class="n"><span data-l="pt">Tópico 21</span><span data-l="en">Topic 21</span></span><span data-l="pt">Intervalos de confiança</span><span data-l="en">Confidence intervals</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">O intervalo de confiança mostra o valor estimado e a faixa de valores compatíveis com os dados. Diz mais que o valor-p, porque traz o tamanho do efeito e a precisão da estimativa.</p>
+<div class="eq">IC 95% da média = média ± t × erro padrão<br>(com amostras grandes, t ≈ 1,96)</div>
+<h3>Exemplo resolvido: média</h3>
+<p>Com os dados do tópico anterior (n&nbsp;=&nbsp;36, média 126, DP 12), o erro padrão é 2,0 e o valor crítico de t com 35 graus de liberdade é 2,030.</p>
+<div class="eq">126 ± 2,030 × 2,0 = 126 ± 4,06<br>IC 95%: 121,94 a 130,06 mmHg</div>
+<p>O valor de referência, 120, está fora do intervalo. Isso combina com o p ≈ 0,005 que obtivemos: <strong>o IC de 95% exclui o valor da hipótese nula se, e somente se, p &lt; 0,05</strong>. E o intervalo ainda diz mais: a média do bairro é provavelmente entre 122 e 130, e a diferença para 120 é de poucos a dez mmHg.</p>
+<h3>Exemplo resolvido: proporção</h3>
+<p>Em uma amostra de 200 pessoas, 30 têm a doença.</p>
+<div class="eq">Proporção = 30 ÷ 200 = 0,15<br>Erro padrão = √(0,15 × 0,85 ÷ 200) = 0,0252<br>IC 95%: 0,15 ± 1,96 × 0,0252 = 0,1005 a 0,1995, ou seja, de 10% a 20%</div>
+<h3>O tamanho da amostra muda a precisão</h3>
+<figure class="fig"><svg viewBox="0 0 480 270" role="img" aria-labelledby="iptt iptd" xmlns="http://www.w3.org/2000/svg"><title id="iptt">Intervalos de confiança de 95% para três tamanhos de amostra</title><desc id="iptd">Três intervalos horizontais em torno da média 126 mmHg. Com 9 pessoas, o intervalo vai de 116,8 a 135,2 e inclui o valor de referência 120. Com 36 pessoas, vai de 121,9 a 130,1. Com 144 pessoas, vai de 124,0 a 128,0. Os dois últimos não incluem 120.</desc><line x1="100.0" x2="100.0" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="150.9" x2="150.9" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="201.7" x2="201.7" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="252.6" x2="252.6" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="303.4" x2="303.4" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="354.3" x2="354.3" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="405.1" x2="405.1" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="456.0" x2="456.0" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="201.7" x2="201.7" y1="44" y2="214" stroke="#132A33" stroke-width="1.5" stroke-dasharray="5 4"/><text x="201.7" y="30" text-anchor="middle" class="strong">referência: 120</text><text x="88.0" y="91" text-anchor="end" class="strong">n&nbsp;=&nbsp;9</text><line x1="160.8" x2="395.2" y1="86" y2="86" stroke="#3A6FB7" stroke-width="3"/><line x1="160.8" x2="160.8" y1="78" y2="94" stroke="#3A6FB7" stroke-width="3"/><line x1="395.2" x2="395.2" y1="78" y2="94" stroke="#3A6FB7" stroke-width="3"/><circle cx="278.0" cy="86" r="5" fill="#3A6FB7"/><text x="278.0" y="72" text-anchor="middle">116,8 – 135,2</text><text x="88.0" y="145" text-anchor="end" class="strong">n&nbsp;=&nbsp;36</text><line x1="226.4" x2="329.6" y1="140" y2="140" stroke="#3A6FB7" stroke-width="3"/><line x1="226.4" x2="226.4" y1="132" y2="148" stroke="#3A6FB7" stroke-width="3"/><line x1="329.6" x2="329.6" y1="132" y2="148" stroke="#3A6FB7" stroke-width="3"/><circle cx="278.0" cy="140" r="5" fill="#3A6FB7"/><text x="278.0" y="126" text-anchor="middle">121,9 – 130,1</text><text x="88.0" y="199" text-anchor="end" class="strong">n&nbsp;=&nbsp;144</text><line x1="252.8" x2="303.2" y1="194" y2="194" stroke="#3A6FB7" stroke-width="3"/><line x1="252.8" x2="252.8" y1="186" y2="202" stroke="#3A6FB7" stroke-width="3"/><line x1="303.2" x2="303.2" y1="186" y2="202" stroke="#3A6FB7" stroke-width="3"/><circle cx="278.0" cy="194" r="5" fill="#3A6FB7"/><text x="278.0" y="180" text-anchor="middle">124,0 – 128,0</text><line x1="100.0" x2="456.0" y1="214" y2="214" stroke="#132A33"/><line x1="100.0" x2="100.0" y1="214" y2="219" stroke="#132A33"/><text x="100.0" y="236" text-anchor="middle">112</text><line x1="150.9" x2="150.9" y1="214" y2="219" stroke="#132A33"/><text x="150.9" y="236" text-anchor="middle">116</text><line x1="201.7" x2="201.7" y1="214" y2="219" stroke="#132A33"/><text x="201.7" y="236" text-anchor="middle">120</text><line x1="252.6" x2="252.6" y1="214" y2="219" stroke="#132A33"/><text x="252.6" y="236" text-anchor="middle">124</text><line x1="303.4" x2="303.4" y1="214" y2="219" stroke="#132A33"/><text x="303.4" y="236" text-anchor="middle">128</text><line x1="354.3" x2="354.3" y1="214" y2="219" stroke="#132A33"/><text x="354.3" y="236" text-anchor="middle">132</text><line x1="405.1" x2="405.1" y1="214" y2="219" stroke="#132A33"/><text x="405.1" y="236" text-anchor="middle">136</text><line x1="456.0" x2="456.0" y1="214" y2="219" stroke="#132A33"/><text x="456.0" y="236" text-anchor="middle">140</text><text class="muted" x="278.0" y="260" text-anchor="middle">Pressão sistólica média (mmHg)</text></svg><figcaption>Mesma média (126) e mesmo desvio padrão (12). Quanto maior a amostra, mais estreito o intervalo. Só com n&nbsp;=&nbsp;36 e n&nbsp;=&nbsp;144 o intervalo deixa de incluir 120.</figcaption></figure>
+<h3>Como interpretar</h3>
+<p>Se repetíssemos o estudo muitas vezes, cerca de 95% dos intervalos calculados dessa forma conteriam o valor verdadeiro. Na prática, lemos o intervalo como a faixa de valores razoavelmente compatíveis com os dados. Um intervalo estreito indica estimativa precisa; um intervalo largo indica incerteza grande.</p>
+<h3>Exercício</h3>
+<p>O mesmo estudo foi feito com 144 pessoas, com a mesma média (126) e o mesmo DP (12). Calcule o IC 95% e compare.</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Erro padrão = 12 ÷ √144 = 1,0; t com 143 graus de liberdade ≈ 1,977. IC 95%: 126 ± 1,977 × 1,0, de 124,02 a 127,98. Com o quádruplo de pessoas, o intervalo ficou duas vezes mais estreito: a largura cai com a raiz do tamanho da amostra. Dobrar a precisão custa quadruplicar a amostra.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">The confidence interval shows the estimated value and the range of values compatible with the data. It says more than the p-value, because it carries the size of the effect and the precision of the estimate.</p>
+<div class="eq">95% CI for the mean = mean ± t × standard error<br>(with large samples, t ≈ 1.96)</div>
+<h3>Worked example: mean</h3>
+<p>With the data from the previous topic (n&nbsp;=&nbsp;36, mean 126, SD 12), the standard error is 2.0 and the critical t value with 35 degrees of freedom is 2.030.</p>
+<div class="eq">126 ± 2.030 × 2.0 = 126 ± 4.06<br>95% CI: 121.94 to 130.06 mmHg</div>
+<p>The reference value, 120, lies outside the interval. This matches the p ≈ 0.005 we obtained: <strong>the 95% CI excludes the value of the null hypothesis if, and only if, p &lt; 0.05</strong>. And the interval says more: the neighbourhood mean is probably between 122 and 130, and the difference from 120 is from a few to ten mmHg.</p>
+<h3>Worked example: proportion</h3>
+<p>In a sample of 200 people, 30 have the disease.</p>
+<div class="eq">Proportion = 30 ÷ 200 = 0.15<br>Standard error = √(0.15 × 0.85 ÷ 200) = 0.0252<br>95% CI: 0.15 ± 1.96 × 0.0252 = 0.1005 to 0.1995, that is, from 10% to 20%</div>
+<h3>Sample size changes precision</h3>
+<figure class="fig"><svg viewBox="0 0 480 270" role="img" aria-labelledby="ient iend" xmlns="http://www.w3.org/2000/svg"><title id="ient">95% confidence intervals for three sample sizes</title><desc id="iend">Three horizontal intervals around the mean of 126 mmHg. With 9 people, the interval goes from 116.8 to 135.2 and includes the reference value 120. With 36 people, it goes from 121.9 to 130.1. With 144 people, from 124.0 to 128.0. The last two do not include 120.</desc><line x1="100.0" x2="100.0" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="150.9" x2="150.9" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="201.7" x2="201.7" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="252.6" x2="252.6" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="303.4" x2="303.4" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="354.3" x2="354.3" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="405.1" x2="405.1" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="456.0" x2="456.0" y1="44" y2="214" stroke="#E1E8E6" stroke-width="1"/><line x1="201.7" x2="201.7" y1="44" y2="214" stroke="#132A33" stroke-width="1.5" stroke-dasharray="5 4"/><text x="201.7" y="30" text-anchor="middle" class="strong">reference: 120</text><text x="88.0" y="91" text-anchor="end" class="strong">n&nbsp;=&nbsp;9</text><line x1="160.8" x2="395.2" y1="86" y2="86" stroke="#3A6FB7" stroke-width="3"/><line x1="160.8" x2="160.8" y1="78" y2="94" stroke="#3A6FB7" stroke-width="3"/><line x1="395.2" x2="395.2" y1="78" y2="94" stroke="#3A6FB7" stroke-width="3"/><circle cx="278.0" cy="86" r="5" fill="#3A6FB7"/><text x="278.0" y="72" text-anchor="middle">116.8 – 135.2</text><text x="88.0" y="145" text-anchor="end" class="strong">n&nbsp;=&nbsp;36</text><line x1="226.4" x2="329.6" y1="140" y2="140" stroke="#3A6FB7" stroke-width="3"/><line x1="226.4" x2="226.4" y1="132" y2="148" stroke="#3A6FB7" stroke-width="3"/><line x1="329.6" x2="329.6" y1="132" y2="148" stroke="#3A6FB7" stroke-width="3"/><circle cx="278.0" cy="140" r="5" fill="#3A6FB7"/><text x="278.0" y="126" text-anchor="middle">121.9 – 130.1</text><text x="88.0" y="199" text-anchor="end" class="strong">n&nbsp;=&nbsp;144</text><line x1="252.8" x2="303.2" y1="194" y2="194" stroke="#3A6FB7" stroke-width="3"/><line x1="252.8" x2="252.8" y1="186" y2="202" stroke="#3A6FB7" stroke-width="3"/><line x1="303.2" x2="303.2" y1="186" y2="202" stroke="#3A6FB7" stroke-width="3"/><circle cx="278.0" cy="194" r="5" fill="#3A6FB7"/><text x="278.0" y="180" text-anchor="middle">124.0 – 128.0</text><line x1="100.0" x2="456.0" y1="214" y2="214" stroke="#132A33"/><line x1="100.0" x2="100.0" y1="214" y2="219" stroke="#132A33"/><text x="100.0" y="236" text-anchor="middle">112</text><line x1="150.9" x2="150.9" y1="214" y2="219" stroke="#132A33"/><text x="150.9" y="236" text-anchor="middle">116</text><line x1="201.7" x2="201.7" y1="214" y2="219" stroke="#132A33"/><text x="201.7" y="236" text-anchor="middle">120</text><line x1="252.6" x2="252.6" y1="214" y2="219" stroke="#132A33"/><text x="252.6" y="236" text-anchor="middle">124</text><line x1="303.4" x2="303.4" y1="214" y2="219" stroke="#132A33"/><text x="303.4" y="236" text-anchor="middle">128</text><line x1="354.3" x2="354.3" y1="214" y2="219" stroke="#132A33"/><text x="354.3" y="236" text-anchor="middle">132</text><line x1="405.1" x2="405.1" y1="214" y2="219" stroke="#132A33"/><text x="405.1" y="236" text-anchor="middle">136</text><line x1="456.0" x2="456.0" y1="214" y2="219" stroke="#132A33"/><text x="456.0" y="236" text-anchor="middle">140</text><text class="muted" x="278.0" y="260" text-anchor="middle">Mean systolic pressure (mmHg)</text></svg><figcaption>Same mean (126) and same standard deviation (12). The larger the sample, the narrower the interval. Only with n&nbsp;=&nbsp;36 and n&nbsp;=&nbsp;144 does the interval stop including 120.</figcaption></figure>
+<h3>How to interpret</h3>
+<p>If we repeated the study many times, about 95% of intervals calculated this way would contain the true value. In practice, we read the interval as the range of values reasonably compatible with the data. A narrow interval indicates a precise estimate; a wide one indicates great uncertainty.</p>
+<h3>Exercise</h3>
+<p>The same study was done with 144 people, with the same mean (126) and the same SD (12). Calculate the 95% CI and compare.</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>Standard error = 12 ÷ √144 = 1.0; t with 143 degrees of freedom ≈ 1.977. 95% CI: 126 ± 1.977 × 1.0, from 124.02 to 127.98. With four times as many people, the interval became twice as narrow: width falls with the square root of the sample size. Doubling precision costs quadrupling the sample.</p>
+</div></details>
+</div>
+</section><section class="topic" id="revisao" aria-labelledby="revisao-h">
+<h2 id="revisao-h"><span class="n"><span data-l="pt">Tópico 22</span><span data-l="en">Topic 22</span></span><span data-l="pt">Exercícios de revisão</span><span data-l="en">Review exercises</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">Seis questões que juntam as duas partes. Tente resolver antes de abrir a resposta.</p>
+<h3>1. Incidência e prevalência</h3>
+<p>Em uma cidade de 50.000 habitantes, 1.000 pessoas têm diabetes no início do ano. Durante o ano, surgem 250 casos novos. Calcule a prevalência no início do ano e a incidência (suponha que quem tem diabetes não entra no denominador da incidência).</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Prevalência: 1.000 ÷ 50.000 × 100 = 2%. Incidência: população em risco = 50.000 − 1.000 = 49.000; 250 ÷ 49.000 × 1.000 = 5,1 casos novos por 1.000 por ano.</p>
+</div></details>
+<h3>2. Comparar sem enganar</h3>
+<p>A cidade P tem coeficiente geral de mortalidade de 9 por 1.000 e a cidade Q, de 6 por 1.000. P é menos saudável?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Não dá para saber. Se P tiver mais idosos, o coeficiente geral será maior mesmo com riscos iguais por idade. É preciso comparar taxas por faixa etária ou taxas padronizadas por idade.</p>
+</div></details>
+<h3>3. Tipo de variável</h3>
+<p>Que gráfico e que resumo você usaria para (a) a escolaridade (nenhuma, fundamental, médio, superior) e (b) a glicemia em jejum?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>(a) variável ordinal: proporção em cada categoria, em barras ordenadas. (b) quantitativa contínua: média e DP se a forma for simétrica, ou mediana e quartis se for assimétrica; histograma e boxplot.</p>
+</div></details>
+<h3>4. Valor Z</h3>
+<p>A altura de homens adultos de uma população tem média 170 cm e DP 7 cm. Um homem mede 184 cm. Qual é o z, e a que parte da população ele pertence?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>z&nbsp;=&nbsp;(184 − 170) ÷ 7 = 2,0. Pela regra 68-95-99,7, cerca de 95% dos homens estão entre z&nbsp;=&nbsp;−2 e +2, então cerca de 2,5% ficam acima de z&nbsp;=&nbsp;2 (o valor exato é 2,3%).</p>
+</div></details>
+<h3>5. Ler um resultado</h3>
+<p>Um ensaio randomizado relatou que um medicamento reduziu a pressão sistólica 6 mmHg a mais que o placebo (IC 95%: 2 a 10; p&nbsp;=&nbsp;0,003). Como você descreveria esse resultado a um paciente?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>A melhor estimativa é uma redução adicional de 6 mmHg, e os dados são compatíveis com uma redução entre 2 e 10 mmHg. O intervalo não inclui zero, o que combina com p &lt; 0,05: é improvável que seja só acaso. Se 6 mmHg importa para o paciente é uma pergunta clínica. Também convém perguntar quem foi incluído no estudo e se o resultado vale para pessoas como ele.</p>
+</div></details>
+<h3>6. Indicadores e determinantes</h3>
+<p>Um levantamento mostra que a prevalência de hipertensão é maior no bairro A que no bairro B. Que perguntas você faria antes de concluir algo?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Como a amostra foi escolhida e se é representativa dos dois bairros. Se a diferença é maior do que o acaso (intervalo de confiança). Se os bairros têm estruturas de idade diferentes (padronização). Como a pressão foi medida e como a hipertensão foi definida. E, por fim, quais condições sociais podem estar por trás: renda, trabalho, alimentação, acesso à atenção primária. Aqui os três olhares da disciplina trabalham juntos.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">Six questions that bring the two parts together. Try to solve each before opening the answer.</p>
+<h3>1. Incidence and prevalence</h3>
+<p>In a city of 50,000 inhabitants, 1,000 people have diabetes at the start of the year. During the year, 250 new cases appear. Calculate the prevalence at the start of the year and the incidence (assume that people who already have diabetes are not in the incidence denominator).</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>Prevalence: 1,000 ÷ 50,000 × 100 = 2%. Incidence: population at risk = 50,000 − 1,000 = 49,000; 250 ÷ 49,000 × 1,000 = 5.1 new cases per 1,000 per year.</p>
+</div></details>
+<h3>2. Comparing without being misled</h3>
+<p>City P has a crude mortality rate of 9 per 1,000 and city Q of 6 per 1,000. Is P less healthy?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>We cannot know. If P has more older people, the crude rate will be higher even with equal risks by age. We need to compare age-specific rates or age-standardised rates.</p>
+</div></details>
+<h3>3. Type of variable</h3>
+<p>Which chart and summary would you use for (a) schooling (none, primary, secondary, higher) and (b) fasting blood glucose?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>(a) ordinal variable: proportion in each category, in ordered bars. (b) quantitative continuous: mean and SD if the shape is symmetric, or median and quartiles if skewed; histogram and boxplot.</p>
+</div></details>
+<h3>4. Z value</h3>
+<p>The height of adult men in a population has mean 170 cm and SD 7 cm. One man is 184 cm tall. What is his z, and what part of the population does he belong to?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>z&nbsp;=&nbsp;(184 − 170) ÷ 7 = 2.0. By the 68-95-99.7 rule, about 95% of men lie between z&nbsp;=&nbsp;−2 and +2, so about 2.5% are above z&nbsp;=&nbsp;2 (the exact value is 2.3%).</p>
+</div></details>
+<h3>5. Reading a result</h3>
+<p>A randomised trial reported that a drug lowered systolic pressure by 6 mmHg more than placebo (95% CI: 2 to 10; p&nbsp;=&nbsp;0.003). How would you describe this result to a patient?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>The best estimate is an additional reduction of 6 mmHg, and the data are compatible with a reduction between 2 and 10 mmHg. The interval does not include zero, which matches p &lt; 0.05: it is unlikely to be chance alone. Whether 6 mmHg matters to the patient is a clinical question. It is also worth asking who was included in the study and whether the result holds for people like them.</p>
+</div></details>
+<h3>6. Indicators and determinants</h3>
+<p>A survey shows that the prevalence of hypertension is higher in neighbourhood A than in neighbourhood B. What questions would you ask before concluding anything?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>How the sample was chosen and whether it represents both neighbourhoods. Whether the difference is larger than chance (confidence interval). Whether the neighbourhoods have different age structures (standardisation). How blood pressure was measured and how hypertension was defined. And, finally, which social conditions may lie behind it: income, work, food, access to primary care. Here the three views of the course work together.</p>
+</div></details>
+</div>
+</section>
+<section class="topic" id="aprofundar" aria-labelledby="aprofundar-h">
+<h2 id="aprofundar-h"><span data-l="pt">Para aprofundar</span><span data-l="en">Going further</span></h2>
+<p><span data-l="pt">Livros e fontes que acompanham esta parte da disciplina.</span><span data-l="en">Books and sources that accompany this part of the course.</span></p>
+<ul class="refs"><li>VIEIRA, S. <em>Introdução à bioestatística</em>. Rio de Janeiro: GEN, 2021.</li><li>VIEIRA, S. <em>Bioestatística: tópicos avançados</em>. Rio de Janeiro: GEN, 2023.</li><li>MARTINEZ, E. Z. <em>Bioestatística para os cursos de graduação da área da saúde</em>. São Paulo: Blucher, 2015.</li></ul>
+</section>
+</div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<p data-l="pt">Site de estudo da disciplina Indicadores de Saúde: Epidemiologia e Bioestatística. Material educacional; não substitui orientação clínica.</p><p data-l="en">Study site for the course Health Indicators: Epidemiology and Biostatistics. Educational material; it does not replace clinical guidance.</p>
+<p data-l="pt">Os exemplos numéricos são fictícios, salvo quando indicado.</p><p data-l="en">Numerical examples are fictional unless stated otherwise.</p>
+<p data-l="pt">Conteúdo de Jason Gomes, licenciado sob <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)</a>. Você pode copiar, adaptar e usar, inclusive em outras disciplinas, desde que cite o autor e indique se fez alterações.</p><p data-l="en">Content by Jason Gomes, licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may copy, adapt and reuse it, including in other courses, as long as you credit the author and indicate any changes.</p>
+</div></footer>
+</body>
+</html>
