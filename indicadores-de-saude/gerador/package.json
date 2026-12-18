@@ -1,0 +1,6 @@
+{
+  "name": "gerador-indicadores",
+  "private": true,
+  "description": "Converte as fórmulas em MathML na hora de gerar as páginas. Só é preciso para regenerar o site.",
+  "dependencies": { "katex": "^0.16.0" }
+}

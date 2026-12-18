@@ -6,7 +6,7 @@ Creative Commons Atribuição 4.0 Internacional (CC BY 4.0): https://creativecom
 Você pode copiar, adaptar e usar o material, inclusive em outras disciplinas e com fins comerciais,
 desde que cite o autor, inclua o link da licença e indique se fez alterações.
 
-As fontes Literata e Public Sans em `public/fonts` têm licença própria (SIL Open Font License 1.1);
+As fontes Literata, Public Sans e STIX Two Math em `public/fonts` têm licença própria (SIL Open Font License 1.1);
 os textos das licenças estão na mesma pasta.
 
 ---
@@ -17,5 +17,5 @@ Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecomm
 You may copy, adapt and reuse the material, including in other courses and for commercial purposes,
 as long as you credit the author, link to the license and indicate any changes.
 
-The Literata and Public Sans fonts in `public/fonts` have their own license (SIL Open Font License 1.1);
+The Literata, Public Sans and STIX Two Math fonts in `public/fonts` have their own license (SIL Open Font License 1.1);
 the license texts are in the same folder.

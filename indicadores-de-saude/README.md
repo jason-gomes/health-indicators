@@ -1,9 +1,10 @@
 # Indicadores de Saúde: Epidemiologia e Bioestatística
 
-Site de estudo, bilíngue (português e inglês), com o conteúdo da disciplina de Indicadores de Saúde.
-Duas partes: Epidemiologia (12 tópicos) e Bioestatística (10 tópicos). É um site estático:
-HTML, um CSS e um JavaScript pequeno para trocar de idioma. Não tem build nem dependências externas;
-as fontes estão em `public/fonts`.
+Site de estudo, bilíngue (português e inglês), com o conteúdo de Indicadores de Saúde.
+Três partes, organizadas em blocos: Epidemiologia (14 tópicos), Bioestatística (10) e Estudos em saúde (8).
+É um site estático: HTML, um CSS e um JavaScript pequeno (troca de idioma e animação dos gráficos).
+Não carrega nada de servidores externos; as fontes estão em `public/fonts`. As fórmulas usam MathML,
+que os navegadores já entendem, e os gráficos são SVG com animação em CSS.
 
 **Estado atual: rascunho.** Aparece uma faixa amarela no topo e a página "Sobre" tem uma nota de pendências.
 Veja a seção "Antes de publicar".
@@ -15,6 +16,7 @@ public/                 tudo o que vai para o ar
   index.html            introdução da disciplina e sumário
   epidemiologia.html    parte 1
   bioestatistica.html   parte 2
+  estudos.html          parte 3: desenhos de estudo, associação e vieses
   sobre.html            sobre o autor
   assets/site.css       estilo
   assets/site.js        troca de idioma (PT/EN)
@@ -26,6 +28,11 @@ gerador/                scripts em Python que escrevem os HTML de public/
   content_bio.py        texto da Bioestatística (rascunho inicial)
   content_rev_epi.py    tópicos reescritos a partir dos slides
   content_rev_bio.py    idem, Bioestatística
+  content_novos_epi.py  testes diagnósticos e padronização de taxas
+  content_est.py        Parte 3: Estudos em saúde
+  mathify.py            converte as fórmulas dos textos em MathML
+  tools/                script em Node (KaTeX) usado pelo mathify.py
+  package.json          dependência para gerar as fórmulas (KaTeX)
   gen.py                monta as páginas, os gráficos e os dois idiomas
 wrangler.jsonc          configuração da Cloudflare (nome do projeto e pasta publicada)
 ```
@@ -41,7 +48,15 @@ python3 gen.py              # versão de rascunho (com a faixa amarela)
 RASCUNHO=0 python3 gen.py   # versão final, sem a faixa e sem as notas de pendência
 ```
 
-Não precisa instalar nada além do Python 3.
+É preciso ter Python 3 e Node.js. Na primeira vez, instale a dependência das fórmulas, dentro da pasta `gerador`:
+
+```
+npm install
+```
+
+O KaTeX só roda na hora de gerar; o site publicado não usa JavaScript para as fórmulas.
+Para mudar a ordem ou os blocos de uma parte, edite as listas `EPI_BLOCKS`, `BIO_BLOCKS` e `EST_BLOCKS` no `gen.py`.
+Nos textos, as contas dentro de `<div class="eq">` viram fórmulas automaticamente (por exemplo, `a ÷ b` vira fração).
 
 ## Ver no computador
 
@@ -55,6 +70,7 @@ O servidor local não aplica o arquivo `_headers`; isso só acontece na Cloudfla
 ## Antes de publicar
 
 - Complete a página "Sobre": contatos (estão marcados na nota de pendências).
+- A página "Sobre" tem uma declaração de uso de IA que diz que o autor validou o conteúdo. Revise os textos antes de publicar.
 - Revise os tópicos que ainda não partiram dos seus slides: determinantes sociais, história natural, mortalidade,
   DATASUS, transições epidemiológica e nutricional, tipos de variáveis, hipóteses e erros, valor Z, valor-p,
   intervalo de confiança e exercícios de revisão.
@@ -97,4 +113,4 @@ Os nomes dos botões mudam de tempos em tempos; a documentação oficial da Clou
 ## Licença
 
 O conteúdo está sob Creative Commons Atribuição 4.0 (CC BY 4.0); veja `LICENSE.md`. A licença aparece no rodapé de todas as páginas.
-Literata e Public Sans estão sob a SIL Open Font License; o texto das licenças está em `public/fonts`.
+Literata, Public Sans e STIX Two Math (subconjunto, para as fórmulas) estão sob a SIL Open Font License; o texto das licenças está em `public/fonts`.

@@ -59,5 +59,31 @@
     // no celular o índice de tópicos começa fechado; no computador fica sempre aberto
     var side = document.querySelector('.side');
     if (side && window.matchMedia('(min-width: 60rem)').matches) { side.setAttribute('open', ''); }
+
+    // fórmulas largas rolam na horizontal; quem usa teclado precisa conseguir focar a caixa para rolar
+    var eqs = document.querySelectorAll('.eq');
+    function eqFocus() {
+      for (var j = 0; j < eqs.length; j++) {
+        if (eqs[j].scrollWidth > eqs[j].clientWidth + 1) { eqs[j].setAttribute('tabindex', '0'); }
+        else if (eqs[j].getClientRects().length) { eqs[j].removeAttribute('tabindex'); }
+      }
+    }
+    eqFocus();
+    window.addEventListener('resize', eqFocus);
+    window.addEventListener('load', eqFocus);
+    document.addEventListener('click', function () { setTimeout(eqFocus, 0); });
+
+    // gráficos: a animação começa quando a figura aparece na tela (e só se a pessoa não pediu menos movimento)
+    var figs = document.querySelectorAll('figure.fig');
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (figs.length && 'IntersectionObserver' in window && !calm) {
+      root.classList.add('js-anim');
+      var io = new IntersectionObserver(function (items) {
+        items.forEach(function (it) {
+          if (it.isIntersecting) { it.target.classList.add('in'); io.unobserve(it.target); }
+        });
+      }, { threshold: 0.35 });
+      for (var i = 0; i < figs.length; i++) { io.observe(figs[i]); }
+    }
   });
 })();

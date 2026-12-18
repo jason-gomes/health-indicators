@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js" data-title-pt="Parte 3: Estudos em saúde | Indicadores de Saúde | Jason Gomes" data-title-en="Part 3: Health studies | Health Indicators | Jason Gomes" data-desc-pt="Como os estudos são desenhados: transversal, ecológico, caso-controle, coorte e ensaio clínico, as medidas de associação e os vieses." data-desc-en="How studies are designed: cross-sectional, ecological, case-control, cohort and clinical trial, the measures of association and biases.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parte 3: Estudos em saúde | Indicadores de Saúde | Jason Gomes</title>
+<meta name="description" content="Como os estudos são desenhados: transversal, ecológico, caso-controle, coorte e ensaio clínico, as medidas de associação e os vieses.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/literata-opsz.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo"><span data-l="pt">Ir para o conteúdo</span><span data-l="en">Skip to content</span></a>
+<aside class="draft" aria-label="Rascunho / Draft"><div class="wrap"><p data-l="pt">Versão de rascunho, em revisão pelo autor. Os exemplos numéricos são fictícios, salvo quando indicado.</p><p data-l="en">Draft version, under review by the author. Numerical examples are fictional unless stated otherwise.</p></div></aside>
+<header class="top"><div class="wrap top__in">
+<a class="brand" data-page="index.html" href="index.html"><img src="favicon.svg" alt="" width="28" height="28"><span><span data-l="pt">Indicadores de Saúde</span><span data-l="en">Health Indicators</span></span></a>
+<nav class="nav" aria-label="Principal"><a data-page="index.html" href="index.html"><span data-l="pt">Início</span><span data-l="en">Home</span></a><a data-page="epidemiologia.html" href="epidemiologia.html"><span data-l="pt">Epidemiologia</span><span data-l="en">Epidemiology</span></a><a data-page="bioestatistica.html" href="bioestatistica.html"><span data-l="pt">Bioestatística</span><span data-l="en">Biostatistics</span></a><a data-page="estudos.html" href="estudos.html" aria-current="page"><span data-l="pt">Estudos em saúde</span><span data-l="en">Health studies</span></a><a data-page="sobre.html" href="sobre.html"><span data-l="pt">Sobre</span><span data-l="en">About</span></a></nav>
+<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true" lang="pt-BR">Português</button><button type="button" data-set-lang="en" aria-pressed="false" lang="en">English</button></div>
+</div></header>
+<main id="conteudo" tabindex="-1">
+<div class="wrap page">
+<div class="page__head"><h1><span data-l="pt">Parte 3: Estudos em saúde</span><span data-l="en">Part 3: Health studies</span></h1><p><span data-l="pt">Como os estudos são desenhados: transversal, ecológico, caso-controle, coorte e ensaio clínico, as medidas de associação e os vieses.</span><span data-l="en">How studies are designed: cross-sectional, ecological, case-control, cohort and clinical trial, the measures of association and biases.</span></p></div>
+<details class="side"><summary><span data-l="pt">Tópicos desta parte</span><span data-l="en">Topics in this part</span></summary><ul class="grps"><li class="grp"><span class="grp__t"><span data-l="pt">Primeiros passos</span><span data-l="en">First steps</span></span><ol class="in"><li><a data-page="estudos.html" data-hash="#estudos-intro" href="estudos.html#estudos-intro"><span>25</span><span><span data-l="pt">Do descrever ao comparar: tipos de estudo</span><span data-l="en">From describing to comparing: types of study</span></span></a></li><li><a data-page="estudos.html" data-hash="#medidas-associacao" href="estudos.html#medidas-associacao"><span>26</span><span><span data-l="pt">Medidas de associação: risco relativo e razão de chances</span><span data-l="en">Measures of association: relative risk and odds ratio</span></span></a></li></ol></li><li class="grp"><span class="grp__t"><span data-l="pt">Estudos observacionais</span><span data-l="en">Observational studies</span></span><ol class="in"><li><a data-page="estudos.html" data-hash="#estudo-transversal" href="estudos.html#estudo-transversal"><span>27</span><span><span data-l="pt">Estudo transversal</span><span data-l="en">Cross-sectional study</span></span></a></li><li><a data-page="estudos.html" data-hash="#estudo-ecologico" href="estudos.html#estudo-ecologico"><span>28</span><span><span data-l="pt">Estudo ecológico</span><span data-l="en">Ecological study</span></span></a></li><li><a data-page="estudos.html" data-hash="#estudo-caso-controle" href="estudos.html#estudo-caso-controle"><span>29</span><span><span data-l="pt">Estudo de caso-controle</span><span data-l="en">Case-control study</span></span></a></li><li><a data-page="estudos.html" data-hash="#estudo-coorte" href="estudos.html#estudo-coorte"><span>30</span><span><span data-l="pt">Estudo de coorte</span><span data-l="en">Cohort study</span></span></a></li></ol></li><li class="grp"><span class="grp__t"><span data-l="pt">Experimento e causalidade</span><span data-l="en">Experiment and causality</span></span><ol class="in"><li><a data-page="estudos.html" data-hash="#ensaio-clinico" href="estudos.html#ensaio-clinico"><span>31</span><span><span data-l="pt">Ensaio clínico randomizado</span><span data-l="en">Randomised clinical trial</span></span></a></li><li><a data-page="estudos.html" data-hash="#vieses-confusao" href="estudos.html#vieses-confusao"><span>32</span><span><span data-l="pt">Vieses, confusão e causalidade</span><span data-l="en">Bias, confounding and causality</span></span></a></li></ol></li></ul></details>
+<div class="main" data-m="est">
+<section class="topic" id="estudos-intro" aria-labelledby="estudos-intro-h">
+<h2 id="estudos-intro-h"><span class="n"><span data-l="pt">Tópico 25</span><span data-l="en">Topic 25</span></span><span data-l="pt">Do descrever ao comparar: tipos de estudo</span><span data-l="en">From describing to comparing: types of study</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">O desenho do estudo decide o que ele pode e o que não pode responder. Antes de olhar o resultado, pergunte: como esse estudo foi feito?</p>
+<h3>Descritivos e analíticos</h3>
+<p>Os estudos <strong>descritivos</strong> mostram como a saúde se distribui em pessoa, lugar e tempo: relatos e séries de casos, estudos de incidência e de prevalência. Eles levantam hipóteses. Os estudos <strong>analíticos</strong> comparam grupos para testar uma hipótese, por exemplo: quem se expõe a um fator adoece mais?</p>
+<h3>Observacionais e experimentais</h3>
+<p>Nos estudos <strong>observacionais</strong>, o pesquisador observa o que acontece sem decidir quem recebe o quê. Nos <strong>experimentais</strong>, ele distribui a intervenção entre os participantes, de preferência por sorteio (randomização).</p>
+<table class="data">
+<thead><tr><th scope="col">Desenho</th><th scope="col">Unidade</th><th scope="col">Como começa</th><th scope="col">Medida principal</th></tr></thead>
+<tbody>
+<tr><th scope="row">Transversal</th><td>Indivíduo</td><td>Mede exposição e desfecho ao mesmo tempo</td><td>Prevalência; razão de prevalências</td></tr>
+<tr><th scope="row">Ecológico</th><td>Grupo</td><td>Compara médias ou taxas entre grupos</td><td>Correlação entre taxas</td></tr>
+<tr><th scope="row">Caso-controle</th><td>Indivíduo</td><td>Parte do desfecho: casos e controles</td><td>Razão de chances</td></tr>
+<tr><th scope="row">Coorte</th><td>Indivíduo</td><td>Parte da exposição e acompanha</td><td>Incidência; risco relativo</td></tr>
+<tr><th scope="row">Ensaio clínico randomizado</th><td>Indivíduo</td><td>Sorteia a intervenção e acompanha</td><td>Risco relativo; diferença de risco</td></tr>
+</tbody></table>
+<h3>Como escolher o desenho</h3>
+<p>A pergunta orienta a escolha. Para dimensionar um problema agora, o estudo transversal. Para uma doença rara, o caso-controle. Para uma exposição rara ou para medir incidência, a coorte. Para saber se uma intervenção funciona, o ensaio randomizado, quando é ético e possível. Para uma primeira exploração com dados que já existem, o estudo ecológico.</p>
+<p>Em geral, quanto mais o desenho controla o acaso e os vieses, mais forte é a evidência, mas isso não é uma regra rígida: um ensaio mal conduzido pode valer menos que uma boa coorte.</p>
+<h3>Exercício</h3>
+<p>Qual desenho você usaria? (a) Descobrir se um novo medicamento reduz internações por insuficiência cardíaca. (b) Investigar uma doença rara que atinge 30 pessoas em uma região. (c) Medir quantos adolescentes de uma cidade têm sobrepeso hoje.</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>(a) Ensaio clínico randomizado. (b) Caso-controle: com tão poucos casos, acompanhar uma coorte levaria anos. (c) Transversal, que mede a prevalência no momento do estudo.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">The study design decides what the study can and cannot answer. Before looking at the result, ask: how was this study done?</p>
+<h3>Descriptive and analytical</h3>
+<p><strong>Descriptive</strong> studies show how health is distributed by person, place and time: case reports and case series, incidence and prevalence studies. They generate hypotheses. <strong>Analytical</strong> studies compare groups to test a hypothesis, for example: do people exposed to a factor fall ill more often?</p>
+<h3>Observational and experimental</h3>
+<p>In <strong>observational</strong> studies, the researcher observes what happens without deciding who receives what. In <strong>experimental</strong> studies, the researcher assigns the intervention among participants, preferably by lottery (randomisation).</p>
+<table class="data">
+<thead><tr><th scope="col">Design</th><th scope="col">Unit</th><th scope="col">How it starts</th><th scope="col">Main measure</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cross-sectional</th><td>Individual</td><td>Measures exposure and outcome at the same time</td><td>Prevalence; prevalence ratio</td></tr>
+<tr><th scope="row">Ecological</th><td>Group</td><td>Compares averages or rates between groups</td><td>Correlation between rates</td></tr>
+<tr><th scope="row">Case-control</th><td>Individual</td><td>Starts from the outcome: cases and controls</td><td>Odds ratio</td></tr>
+<tr><th scope="row">Cohort</th><td>Individual</td><td>Starts from the exposure and follows up</td><td>Incidence; relative risk</td></tr>
+<tr><th scope="row">Randomised clinical trial</th><td>Individual</td><td>Randomly assigns the intervention and follows up</td><td>Relative risk; risk difference</td></tr>
+</tbody></table>
+<h3>How to choose the design</h3>
+<p>The question guides the choice. To size a problem now, the cross-sectional study. For a rare disease, the case-control. For a rare exposure, or to measure incidence, the cohort. To know whether an intervention works, the randomised trial, when it is ethical and feasible. For a first exploration with data that already exist, the ecological study.</p>
+<p>In general, the more a design controls chance and bias, the stronger the evidence, but this is not a rigid rule: a poorly conducted trial can be worth less than a good cohort.</p>
+<h3>Exercise</h3>
+<p>Which design would you use? (a) Finding out whether a new drug reduces hospital admissions for heart failure. (b) Investigating a rare disease affecting 30 people in a region. (c) Measuring how many adolescents in a city are overweight today.</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>(a) Randomised clinical trial. (b) Case-control: with so few cases, following a cohort would take years. (c) Cross-sectional, which measures prevalence at the time of the study.</p>
+</div></details>
+</div>
+</section><section class="topic" id="medidas-associacao" aria-labelledby="medidas-associacao-h">
+<h2 id="medidas-associacao-h"><span class="n"><span data-l="pt">Tópico 26</span><span data-l="en">Topic 26</span></span><span data-l="pt">Medidas de associação: risco relativo e razão de chances</span><span data-l="en">Measures of association: relative risk and odds ratio</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">Comparar dois grupos exige uma medida. As mais usadas são o risco relativo, a diferença de risco e a razão de chances, todas calculadas a partir da tabela dois por dois.</p>
+<h3>A tabela</h3>
+<table class="data">
+<thead><tr><td></td><th scope="col">Com o desfecho</th><th scope="col">Sem o desfecho</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Expostos</th><td>a</td><td>b</td><td>a + b</td></tr>
+<tr><th scope="row">Não expostos</th><td>c</td><td>d</td><td>c + d</td></tr>
+</tbody></table>
+<h3>As medidas</h3>
+<ul>
+<li><strong>Risco</strong> nos expostos: a ÷ (a + b). Nos não expostos: c ÷ (c + d).</li>
+<li><strong>Risco relativo (RR):</strong> risco nos expostos ÷ risco nos não expostos. RR = 1 significa nenhuma associação; acima de 1, a exposição está associada a mais desfecho; abaixo de 1, a menos.</li>
+<li><strong>Diferença de risco:</strong> risco nos expostos − risco nos não expostos. Mostra quantos casos a mais (ou a menos) por 100 pessoas.</li>
+<li><strong>Razão de chances (<em>odds ratio</em>, OR):</strong> (a × d) ÷ (b × c). É a medida dos estudos caso-controle, em que não se conhece o risco. Quando o desfecho é raro, o OR é próximo do RR.</li>
+<li><strong>Número necessário para tratar (NNT):</strong> 1 ÷ diferença de risco, quando a intervenção reduz o risco. É o número de pessoas que precisam receber a intervenção para evitar um desfecho.</li>
+</ul>
+<h3>Exemplo resolvido: coorte</h3>
+<p>Em uma coorte fictícia, 30 de 200 fumantes e 15 de 300 não fumantes desenvolveram uma doença em 10 anos.</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.16em" columnalign="left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>Risco nos fumantes</mtext><mo>=</mo><mfrac><mn>30</mn><mn>200</mn></mfrac><mo>=</mo><mn>15</mn><mi mathvariant="normal">%</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mrow><mtext>Risco nos n</mtext><mover accent="true"><mtext>a</mtext><mo>˜</mo></mover><mtext>o fumantes</mtext></mrow><mo>=</mo><mfrac><mn>15</mn><mn>300</mn></mfrac><mo>=</mo><mn>5</mn><mi mathvariant="normal">%</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>RR</mtext><mo>=</mo><mfrac><mn>15</mn><mn>5</mn></mfrac><mo>=</mo><mn>3,0</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mrow><mtext>Diferen</mtext><mover accent="true"><mtext>c</mtext><mo>¸</mo></mover><mtext>a de risco</mtext></mrow><mo>=</mo><mn>15</mn><mi mathvariant="normal">%</mi><mo>−</mo><mn>5</mn><mi mathvariant="normal">%</mi><mo>=</mo><mn>10</mn><mtext> pontos percentuais</mtext></mrow></mstyle></mtd></mtr></mtable></semantics></math></div>
+<figure class="fig"><svg viewBox="0 0 480 102" role="img" aria-labelledby="rptt rptd" xmlns="http://www.w3.org/2000/svg"><title id="rptt">Risco de adoecer em 10 anos: fumantes e não fumantes</title><desc id="rptd">Risco de 15% nos fumantes e de 5% nos não fumantes. O risco relativo é 3,0.</desc><text class="strong" x="0" y="22">Risco em 10 anos</text><text x="142.0" y="52" text-anchor="end">Fumantes</text><rect class="a-grow d1" x="150.0" y="36" width="233.3" height="22" rx="2" fill="#3A6FB7"/><text class="strong a-fade d7" x="389.3" y="52">15%</text><text x="142.0" y="80" text-anchor="end">Não fumantes</text><rect class="a-grow d2" x="150.0" y="64" width="77.8" height="22" rx="2" fill="#CF5A12"/><text class="strong a-fade d8" x="233.8" y="80">5%</text><line x1="150.0" x2="150.0" y1="33" y2="89" stroke="#132A33"/></svg><figcaption>Exemplo fictício de coorte. 15% ÷ 5% = 3,0: o risco dos fumantes é o triplo.</figcaption></figure>
+<p>Os fumantes tiveram o triplo do risco, e 10 casos a mais a cada 100 pessoas em 10 anos.</p>
+<h3>Exemplo resolvido: caso-controle</h3>
+<p>Em um estudo caso-controle fictício, 40 dos 60 casos e 30 dos 120 controles tinham a exposição.</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.16em" columnalign="left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>Casos: </mtext><mi>a</mi><mo>=</mo><mn>40</mn><mtext> expostos</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>c</mi><mo>=</mo><mn>20</mn><mtext> </mtext><mrow><mtext>n</mtext><mover accent="true"><mtext>a</mtext><mo>˜</mo></mover><mtext>o expostos</mtext></mrow></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>Controles: </mtext><mi>b</mi><mo>=</mo><mn>30</mn><mtext> expostos</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>d</mi><mo>=</mo><mn>90</mn><mtext> </mtext><mrow><mtext>n</mtext><mover accent="true"><mtext>a</mtext><mo>˜</mo></mover><mtext>o expostos</mtext></mrow></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>OR</mtext><mo>=</mo><mfrac><mrow><mn>40</mn><mo>×</mo><mn>90</mn></mrow><mrow><mn>30</mn><mo>×</mo><mn>20</mn></mrow></mfrac><mo>=</mo><mfrac><mn>3.600</mn><mn>600</mn></mfrac><mo>=</mo><mn>6,0</mn></mrow></mstyle></mtd></mtr></mtable></semantics></math></div>
+<p>As chances de exposição foram 6 vezes maiores entre os casos.</p>
+<h3>Exercício</h3>
+<p>Em um ensaio fictício, 8 de 100 pacientes que receberam o medicamento e 12 de 100 que receberam placebo tiveram o desfecho. Calcule o RR, a diferença de risco e o NNT.</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.16em" columnalign="left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>RR</mtext><mo>=</mo><mfrac><mrow><mn>8</mn><mi mathvariant="normal">%</mi></mrow><mrow><mn>12</mn><mi mathvariant="normal">%</mi></mrow></mfrac><mo>=</mo><mn>0,67</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mrow><mtext>Diferen</mtext><mover accent="true"><mtext>c</mtext><mo>¸</mo></mover><mtext>a de risco</mtext></mrow><mo>=</mo><mn>8</mn><mi mathvariant="normal">%</mi><mo>−</mo><mn>12</mn><mi mathvariant="normal">%</mi><mo>=</mo><mo>−</mo><mn>4</mn><mtext> pontos percentuais</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>NNT</mtext><mo>=</mo><mfrac><mn>1</mn><mn>0,04</mn></mfrac><mo>=</mo><mn>25</mn></mrow></mstyle></mtd></mtr></mtable></semantics></math></div>
+<p>O medicamento reduziu o risco em cerca de um terço (1 − 0,67), e é preciso tratar 25 pessoas para evitar um desfecho. Em um artigo, essas medidas vêm acompanhadas do intervalo de confiança: se o intervalo do RR incluir o 1, o estudo não afasta a ausência de efeito.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">Comparing two groups requires a measure. The most used are the relative risk, the risk difference and the odds ratio, all calculated from the two-by-two table.</p>
+<h3>The table</h3>
+<table class="data">
+<thead><tr><td></td><th scope="col">With the outcome</th><th scope="col">Without the outcome</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Exposed</th><td>a</td><td>b</td><td>a + b</td></tr>
+<tr><th scope="row">Not exposed</th><td>c</td><td>d</td><td>c + d</td></tr>
+</tbody></table>
+<h3>The measures</h3>
+<ul>
+<li><strong>Risk</strong> in the exposed: a ÷ (a + b). In the unexposed: c ÷ (c + d).</li>
+<li><strong>Relative risk (RR):</strong> risk in the exposed ÷ risk in the unexposed. RR = 1 means no association; above 1, the exposure is associated with more of the outcome; below 1, with less.</li>
+<li><strong>Risk difference:</strong> risk in the exposed − risk in the unexposed. It shows how many more (or fewer) cases per 100 people.</li>
+<li><strong>Odds ratio (OR):</strong> (a × d) ÷ (b × c). It is the measure of case-control studies, where the risk is not known. When the outcome is rare, the OR is close to the RR.</li>
+<li><strong>Number needed to treat (NNT):</strong> 1 ÷ risk difference, when the intervention reduces risk. It is the number of people who must receive the intervention to prevent one outcome.</li>
+</ul>
+<h3>Worked example: cohort</h3>
+<p>In a fictional cohort, 30 of 200 smokers and 15 of 300 non-smokers developed a disease in 10 years.</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.16em" columnalign="left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>Risk in smokers</mtext><mo>=</mo><mfrac><mn>30</mn><mn>200</mn></mfrac><mo>=</mo><mn>15</mn><mi mathvariant="normal">%</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>Risk in non-smokers</mtext><mo>=</mo><mfrac><mn>15</mn><mn>300</mn></mfrac><mo>=</mo><mn>5</mn><mi mathvariant="normal">%</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>RR</mtext><mo>=</mo><mfrac><mn>15</mn><mn>5</mn></mfrac><mo>=</mo><mn>3.0</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>Risk difference</mtext><mo>=</mo><mn>15</mn><mi mathvariant="normal">%</mi><mo>−</mo><mn>5</mn><mi mathvariant="normal">%</mi><mo>=</mo><mn>10</mn><mtext> percentage points</mtext></mrow></mstyle></mtd></mtr></mtable></semantics></math></div>
+<figure class="fig"><svg viewBox="0 0 480 102" role="img" aria-labelledby="rent rend" xmlns="http://www.w3.org/2000/svg"><title id="rent">Risk of falling ill in 10 years: smokers and non-smokers</title><desc id="rend">Risk of 15% in smokers and 5% in non-smokers. The relative risk is 3.0.</desc><text class="strong" x="0" y="22">Risk in 10 years</text><text x="142.0" y="52" text-anchor="end">Smokers</text><rect class="a-grow d1" x="150.0" y="36" width="233.3" height="22" rx="2" fill="#3A6FB7"/><text class="strong a-fade d7" x="389.3" y="52">15%</text><text x="142.0" y="80" text-anchor="end">Non-smokers</text><rect class="a-grow d2" x="150.0" y="64" width="77.8" height="22" rx="2" fill="#CF5A12"/><text class="strong a-fade d8" x="233.8" y="80">5%</text><line x1="150.0" x2="150.0" y1="33" y2="89" stroke="#132A33"/></svg><figcaption>Fictional cohort example. 15% ÷ 5% = 3.0: the smokers' risk is triple.</figcaption></figure>
+<p>Smokers had triple the risk, and 10 more cases per 100 people over 10 years.</p>
+<h3>Worked example: case-control</h3>
+<p>In a fictional case-control study, 40 of the 60 cases and 30 of the 120 controls had the exposure.</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.16em" columnalign="left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>Cases: </mtext><mi>a</mi><mo>=</mo><mn>40</mn><mtext> exposed</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>c</mi><mo>=</mo><mn>20</mn><mtext> not exposed</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>Controls: </mtext><mi>b</mi><mo>=</mo><mn>30</mn><mtext> exposed</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>d</mi><mo>=</mo><mn>90</mn><mtext> not exposed</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>OR</mtext><mo>=</mo><mfrac><mrow><mn>40</mn><mo>×</mo><mn>90</mn></mrow><mrow><mn>30</mn><mo>×</mo><mn>20</mn></mrow></mfrac><mo>=</mo><mfrac><mn>3,600</mn><mn>600</mn></mfrac><mo>=</mo><mn>6.0</mn></mrow></mstyle></mtd></mtr></mtable></semantics></math></div>
+<p>The odds of exposure were 6 times higher among the cases.</p>
+<h3>Exercise</h3>
+<p>In a fictional trial, 8 of 100 patients who received the drug and 12 of 100 who received placebo had the outcome. Calculate the RR, the risk difference and the NNT.</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.16em" columnalign="left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>RR</mtext><mo>=</mo><mfrac><mrow><mn>8</mn><mi mathvariant="normal">%</mi></mrow><mrow><mn>12</mn><mi mathvariant="normal">%</mi></mrow></mfrac><mo>=</mo><mn>0.67</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>Risk difference</mtext><mo>=</mo><mn>8</mn><mi mathvariant="normal">%</mi><mo>−</mo><mn>12</mn><mi mathvariant="normal">%</mi><mo>=</mo><mo>−</mo><mn>4</mn><mtext> percentage points</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>NNT</mtext><mo>=</mo><mfrac><mn>1</mn><mn>0.04</mn></mfrac><mo>=</mo><mn>25</mn></mrow></mstyle></mtd></mtr></mtable></semantics></math></div>
+<p>The drug reduced the risk by about a third (1 − 0.67), and 25 people must be treated to prevent one outcome. In an article, these measures come with the confidence interval: if the RR interval includes 1, the study does not rule out the absence of an effect.</p>
+</div></details>
+</div>
+</section><section class="topic" id="estudo-transversal" aria-labelledby="estudo-transversal-h">
+<h2 id="estudo-transversal-h"><span class="n"><span data-l="pt">Tópico 27</span><span data-l="en">Topic 27</span></span><span data-l="pt">Estudo transversal</span><span data-l="en">Cross-sectional study</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">O estudo transversal tira uma fotografia: mede exposição e desfecho ao mesmo tempo, em uma amostra da população. É rápido e barato, e o melhor desenho para medir prevalência.</p>
+<h3>Como funciona</h3>
+<p>Define-se a população, sorteia-se uma amostra (veja amostragem) e mede-se, em cada pessoa, a condição de interesse e os fatores que podem se associar a ela. Inquéritos de saúde, como a Pesquisa Nacional de Saúde, são estudos transversais.</p>
+<h3>Exemplo resolvido</h3>
+<p>Em um estudo fictício com 1.000 estudantes, 150 tinham asma: prevalência de 15%. Entre os 400 que moravam em casas com mofo, 90 tinham asma; entre os 600 que não moravam, 60.</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.16em" columnalign="left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mrow><mtext>Preval</mtext><mover accent="true"><mtext>e</mtext><mo>ˆ</mo></mover><mtext>ncia nos expostos</mtext></mrow><mo>=</mo><mfrac><mn>90</mn><mn>400</mn></mfrac><mo>=</mo><mn>22,5</mn><mi mathvariant="normal">%</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mrow><mtext>Preval</mtext><mover accent="true"><mtext>e</mtext><mo>ˆ</mo></mover><mtext>ncia nos n</mtext><mover accent="true"><mtext>a</mtext><mo>˜</mo></mover><mtext>o expostos</mtext></mrow><mo>=</mo><mfrac><mn>60</mn><mn>600</mn></mfrac><mo>=</mo><mn>10</mn><mi mathvariant="normal">%</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mrow><mtext>Raz</mtext><mover accent="true"><mtext>a</mtext><mo>˜</mo></mover><mtext>o de preval</mtext><mover accent="true"><mtext>e</mtext><mo>ˆ</mo></mover><mtext>ncias</mtext></mrow><mo>=</mo><mfrac><mn>22,5</mn><mn>10</mn></mfrac><mo>=</mo><mn>2,25</mn></mrow></mstyle></mtd></mtr></mtable></semantics></math></div>
+<p>A asma foi mais de duas vezes mais frequente entre os que moravam com mofo.</p>
+<h3>Limites</h3>
+<ul>
+<li><strong>Temporalidade.</strong> Como tudo é medido ao mesmo tempo, não se sabe o que veio primeiro. Quem tem uma doença pode mudar de hábito por causa dela (causalidade reversa).</li>
+<li><strong>Casos prevalentes.</strong> O estudo pega quem tem a doença no momento, e isso favorece as doenças de longa duração. Quem morreu ou se curou rápido fica de fora.</li>
+<li><strong>Doenças raras.</strong> Com poucos casos na amostra, as estimativas ficam imprecisas.</li>
+</ul>
+<h3>Para que serve</h3>
+<p>Para dimensionar problemas, planejar serviços e levantar hipóteses, que depois outros desenhos podem testar.</p>
+<h3>Exercício</h3>
+<p>Um inquérito transversal encontrou que pessoas com depressão praticam menos atividade física. É correto concluir que o sedentarismo causa depressão?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Não. O estudo mostra associação, mas não a ordem no tempo. A depressão pode levar ao sedentarismo, e os dois podem ter causas em comum. Para investigar, seria preciso uma coorte ou um ensaio.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">The cross-sectional study takes a photograph: it measures exposure and outcome at the same time, in a sample of the population. It is quick and cheap, and the best design to measure prevalence.</p>
+<h3>How it works</h3>
+<p>The population is defined, a sample is drawn (see sampling) and, in each person, the condition of interest and the factors that may be associated with it are measured. Health surveys, such as Brazil's National Health Survey, are cross-sectional studies.</p>
+<h3>Worked example</h3>
+<p>In a fictional study of 1,000 students, 150 had asthma: a prevalence of 15%. Among the 400 who lived in damp, mouldy homes, 90 had asthma; among the 600 who did not, 60.</p>
+<div class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.16em" columnalign="left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>Prevalence in the exposed</mtext><mo>=</mo><mfrac><mn>90</mn><mn>400</mn></mfrac><mo>=</mo><mn>22.5</mn><mi mathvariant="normal">%</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>Prevalence in the unexposed</mtext><mo>=</mo><mfrac><mn>60</mn><mn>600</mn></mfrac><mo>=</mo><mn>10</mn><mi mathvariant="normal">%</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>Prevalence ratio</mtext><mo>=</mo><mfrac><mn>22.5</mn><mn>10</mn></mfrac><mo>=</mo><mn>2.25</mn></mrow></mstyle></mtd></mtr></mtable></semantics></math></div>
+<p>Asthma was more than twice as frequent among those who lived with mould.</p>
+<h3>Limits</h3>
+<ul>
+<li><strong>Temporality.</strong> Because everything is measured at the same time, we do not know what came first. A person with a disease may change habits because of it (reverse causation).</li>
+<li><strong>Prevalent cases.</strong> The study catches those who have the disease at the moment, which favours long-lasting diseases. Those who died or recovered quickly are left out.</li>
+<li><strong>Rare diseases.</strong> With few cases in the sample, estimates are imprecise.</li>
+</ul>
+<h3>What it is for</h3>
+<p>To size problems, plan services and generate hypotheses, which other designs can then test.</p>
+<h3>Exercise</h3>
+<p>A cross-sectional survey found that people with depression do less physical activity. Is it correct to conclude that a sedentary life causes depression?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>No. The study shows an association, but not the order in time. Depression may lead to a sedentary life, and both may have common causes. To investigate, we would need a cohort or a trial.</p>
+</div></details>
+</div>
+</section><section class="topic" id="estudo-ecologico" aria-labelledby="estudo-ecologico-h">
+<h2 id="estudo-ecologico-h"><span class="n"><span data-l="pt">Tópico 28</span><span data-l="en">Topic 28</span></span><span data-l="pt">Estudo ecológico</span><span data-l="en">Ecological study</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">No estudo ecológico a unidade de análise é o grupo (cidade, estado, país), não a pessoa. Ele compara taxas ou médias entre grupos, geralmente com dados que já existem.</p>
+<h3>Como funciona</h3>
+<p>Reúnem-se indicadores de vários grupos, por exemplo a proporção de domicílios com esgoto tratado e a taxa de internação por diarreia em cada município, e verifica-se se os dois variam juntos. Como os dados já estão em bases como o DATASUS e o IBGE, é um desenho rápido e barato. Também serve para comparar o mesmo grupo em tempos diferentes.</p>
+<h3>Exemplo</h3>
+<p>Em um estudo fictício com 50 municípios, aqueles com maior cobertura de esgoto tratado tinham menores taxas de internação por diarreia em crianças. Isso sugere que o saneamento protege a população, e orienta políticas públicas.</p>
+<h3>A falácia ecológica</h3>
+<p>O limite principal é concluir sobre indivíduos a partir de dados de grupos. Que os municípios com mais esgoto tenham menos diarreia não prova que as crianças <em>expostas</em> a esgoto são as que adoecem: pode ser que o efeito venha de outros fatores do município, como renda, acesso a serviços e qualidade da água. Dentro de cada município, a relação pode até ser diferente da encontrada entre eles.</p>
+<ul>
+<li><strong>Não se sabe quem é exposto e quem adoece.</strong> Só se conhecem médias e taxas do grupo.</li>
+<li><strong>Confusão em nível de grupo.</strong> Grupos diferem em muitas coisas ao mesmo tempo.</li>
+<li><strong>Migração e mudanças no tempo</strong> podem distorcer as comparações.</li>
+</ul>
+<h3>Quando usar</h3>
+<p>Para levantar hipóteses, avaliar políticas aplicadas a grupos inteiros (uma lei, uma campanha) e quando só existem dados agregados. A conclusão deve falar do grupo: "municípios com mais saneamento têm menos internações", e não "pessoas sem saneamento adoecem mais".</p>
+<h3>Exercício</h3>
+<p>Países com maior consumo de açúcar per capita têm maior prevalência de obesidade. Qual conclusão o estudo permite, e qual ele não permite?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Permite dizer que, entre os países, os dois indicadores variam juntos, e propor uma hipótese. Não permite afirmar que as pessoas que consomem mais açúcar são as que engordam: os países diferem em renda, alimentação e muitos outros fatores.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">In the ecological study the unit of analysis is the group (city, state, country), not the person. It compares rates or averages between groups, usually with data that already exist.</p>
+<h3>How it works</h3>
+<p>Indicators are gathered for several groups, for example the proportion of households with treated sewage and the hospital admission rate for diarrhoea in each municipality, and we check whether the two vary together. Because the data are already in databases such as DATASUS and IBGE, it is a quick and cheap design. It can also compare the same group at different times.</p>
+<h3>Example</h3>
+<p>In a fictional study of 50 municipalities, those with higher coverage of treated sewage had lower admission rates for diarrhoea in children. This suggests that sanitation protects the population, and guides public policy.</p>
+<h3>The ecological fallacy</h3>
+<p>The main limit is drawing conclusions about individuals from group data. That municipalities with more sewerage have less diarrhoea does not prove that children <em>exposed</em> to sewage are the ones who fall ill: the effect may come from other characteristics of the municipality, such as income, access to services and water quality. Within each municipality, the relationship may even differ from the one found between them.</p>
+<ul>
+<li><strong>We do not know who is exposed and who falls ill.</strong> Only group averages and rates are known.</li>
+<li><strong>Confounding at group level.</strong> Groups differ in many things at once.</li>
+<li><strong>Migration and changes over time</strong> can distort comparisons.</li>
+</ul>
+<h3>When to use it</h3>
+<p>To generate hypotheses, to evaluate policies applied to whole groups (a law, a campaign) and when only aggregated data exist. The conclusion must speak of the group: "municipalities with more sanitation have fewer admissions", not "people without sanitation fall ill more".</p>
+<h3>Exercise</h3>
+<p>Countries with higher per capita sugar consumption have higher obesity prevalence. What conclusion does the study allow, and what does it not allow?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>It allows saying that, among countries, the two indicators vary together, and proposing a hypothesis. It does not allow stating that the people who consume more sugar are the ones who gain weight: countries differ in income, diet and many other factors.</p>
+</div></details>
+</div>
+</section><section class="topic" id="estudo-caso-controle" aria-labelledby="estudo-caso-controle-h">
+<h2 id="estudo-caso-controle-h"><span class="n"><span data-l="pt">Tópico 29</span><span data-l="en">Topic 29</span></span><span data-l="pt">Estudo de caso-controle</span><span data-l="en">Case-control study</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">O estudo de caso-controle parte do desfecho. Reúne pessoas que têm a doença (casos) e pessoas que não têm (controles) e pergunta quanto cada grupo se expôs a um fator no passado.</p>
+<h3>Como funciona</h3>
+<ol class="steps">
+<li>Definem-se os casos: quem tem a doença, com critério claro.</li>
+<li>Escolhem-se os controles: pessoas sem a doença, que representem a população da qual os casos vieram. Os controles precisam ser pessoas que, se adoecessem, também seriam incluídas como casos.</li>
+<li>Pergunta-se, nos dois grupos, sobre as exposições no passado (por entrevista, prontuário ou exame).</li>
+<li>Compara-se a frequência de exposição e calcula-se a razão de chances (OR).</li>
+</ol>
+<h3>Exemplo</h3>
+<p>No exemplo da tabela de associação, 40 dos 60 casos e 30 dos 120 controles tinham a exposição: OR = (40 × 90) ÷ (30 × 20) = 6,0. A exposição foi muito mais frequente entre os casos.</p>
+<h3>Quando é a melhor escolha</h3>
+<ul>
+<li>Doenças raras: não é preciso acompanhar milhares de pessoas até que apareçam poucos casos.</li>
+<li>Doenças com longo período de latência.</li>
+<li>Para testar várias exposições de uma doença ao mesmo tempo, de forma rápida e barata.</li>
+</ul>
+<h3>Limites e vieses</h3>
+<ul>
+<li><strong>Viés de seleção.</strong> Se os controles não representarem a população de onde saíram os casos, a comparação é injusta.</li>
+<li><strong>Viés de memória.</strong> Quem está doente costuma lembrar mais das exposições passadas do que quem está bem.</li>
+<li><strong>Não mede incidência nem risco.</strong> Como os grupos são escolhidos pelo desfecho, só se calcula a razão de chances.</li>
+<li><strong>Temporalidade.</strong> É preciso garantir que a exposição veio antes da doença.</li>
+</ul>
+<h3>Exercício</h3>
+<p>Para estudar uma doença rara, um grupo recruta os casos em um hospital de referência e os controles entre os voluntários de uma academia de ginástica. Qual é o problema?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Os controles não representam a população de onde vieram os casos. Voluntários de academia são em geral mais saudáveis e mais ativos, e isso cria viés de seleção, especialmente se a exposição estudada for atividade física ou hábitos de vida.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">The case-control study starts from the outcome. It gathers people who have the disease (cases) and people who do not (controls) and asks how much each group was exposed to a factor in the past.</p>
+<h3>How it works</h3>
+<ol class="steps">
+<li>The cases are defined: those with the disease, by a clear criterion.</li>
+<li>The controls are chosen: people without the disease who represent the population the cases came from. Controls must be people who, had they fallen ill, would also have been included as cases.</li>
+<li>Both groups are asked about past exposures (by interview, medical record or test).</li>
+<li>The frequency of exposure is compared and the odds ratio (OR) is calculated.</li>
+</ol>
+<h3>Example</h3>
+<p>In the association table example, 40 of the 60 cases and 30 of the 120 controls had the exposure: OR = (40 × 90) ÷ (30 × 20) = 6.0. The exposure was much more frequent among the cases.</p>
+<h3>When it is the best choice</h3>
+<ul>
+<li>Rare diseases: there is no need to follow thousands of people until a few cases appear.</li>
+<li>Diseases with a long latency period.</li>
+<li>To test several exposures for one disease at the same time, quickly and cheaply.</li>
+</ul>
+<h3>Limits and biases</h3>
+<ul>
+<li><strong>Selection bias.</strong> If the controls do not represent the population the cases came from, the comparison is unfair.</li>
+<li><strong>Recall bias.</strong> People who are ill tend to remember past exposures better than people who are well.</li>
+<li><strong>It does not measure incidence or risk.</strong> Because the groups are chosen by outcome, only the odds ratio can be calculated.</li>
+<li><strong>Temporality.</strong> We must make sure the exposure came before the disease.</li>
+</ul>
+<h3>Exercise</h3>
+<p>To study a rare disease, a team recruits the cases at a referral hospital and the controls among volunteers at a gym. What is the problem?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>The controls do not represent the population the cases came from. Gym volunteers are usually healthier and more active, and this creates selection bias, especially if the exposure studied is physical activity or lifestyle.</p>
+</div></details>
+</div>
+</section><section class="topic" id="estudo-coorte" aria-labelledby="estudo-coorte-h">
+<h2 id="estudo-coorte-h"><span class="n"><span data-l="pt">Tópico 30</span><span data-l="en">Topic 30</span></span><span data-l="pt">Estudo de coorte</span><span data-l="en">Cohort study</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">O estudo de coorte parte da exposição. Acompanha, ao longo do tempo, pessoas expostas e não expostas a um fator e compara quantas desenvolvem o desfecho.</p>
+<h3>Como funciona</h3>
+<p>Reúne-se um grupo de pessoas sem a doença, classifica-se cada uma quanto à exposição e acompanha-se todas até o fim do estudo. Ao final, calcula-se a incidência em cada grupo e o risco relativo. Na coorte <strong>prospectiva</strong>, o acompanhamento acontece daqui para a frente. Na <strong>retrospectiva</strong>, usa-se um registro do passado (por exemplo, prontuários de trabalhadores expostos a uma substância) e acompanha-se até hoje. Um exemplo clássico é o estudo de Framingham, que acompanha moradores de uma cidade dos Estados Unidos desde 1948 e ajudou a identificar os fatores de risco cardiovascular.</p>
+<h3>Exemplo</h3>
+<p>No exemplo da tabela de associação, 30 de 200 fumantes e 15 de 300 não fumantes adoeceram em 10 anos: riscos de 15% e 5%, RR = 3,0.</p>
+<h3>Vantagens</h3>
+<ul>
+<li>A exposição é medida antes do desfecho, o que resolve a temporalidade.</li>
+<li>Calcula incidência e risco diretamente.</li>
+<li>Estuda vários desfechos para uma mesma exposição.</li>
+<li>Bom para exposições raras (por exemplo, uma exposição ocupacional).</li>
+</ul>
+<h3>Limites</h3>
+<ul>
+<li><strong>Perdas de seguimento.</strong> Se quem sai do estudo for diferente de quem fica, a comparação fica enviesada.</li>
+<li><strong>Tempo e custo.</strong> Doenças raras ou de longa latência exigem coortes grandes e longas.</li>
+<li><strong>Confusão.</strong> Expostos e não expostos podem diferir em outros fatores, e a randomização não está presente para igualá-los.</li>
+</ul>
+<h3>Exercício</h3>
+<p>Em uma coorte de 10 anos, 20% dos participantes abandonaram o estudo, e os que abandonaram eram em maior parte pessoas de baixa renda, com maior risco de adoecer. Que efeito isso pode ter no resultado?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>A perda diferencial leva a um viés de seleção: os que ficam são os mais saudáveis, e a incidência observada pode ficar abaixo da real. Se a perda for maior em um dos grupos de exposição, a comparação entre eles também fica distorcida. Por isso os estudos descrevem o percentual de perdas e comparam quem ficou com quem saiu.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">The cohort study starts from the exposure. It follows, over time, people exposed and not exposed to a factor and compares how many develop the outcome.</p>
+<h3>How it works</h3>
+<p>A group of people without the disease is gathered, each is classified by exposure, and all are followed until the end of the study. At the end, the incidence in each group and the relative risk are calculated. In a <strong>prospective</strong> cohort, follow-up happens from now on. In a <strong>retrospective</strong> one, a record from the past is used (for example, medical files of workers exposed to a substance) and follow-up runs up to today. A classic example is the Framingham study, which has followed residents of a US town since 1948 and helped identify the cardiovascular risk factors.</p>
+<h3>Example</h3>
+<p>In the association table example, 30 of 200 smokers and 15 of 300 non-smokers fell ill in 10 years: risks of 15% and 5%, RR = 3.0.</p>
+<h3>Advantages</h3>
+<ul>
+<li>The exposure is measured before the outcome, which solves temporality.</li>
+<li>It calculates incidence and risk directly.</li>
+<li>It studies several outcomes for one exposure.</li>
+<li>Good for rare exposures (for example, an occupational exposure).</li>
+</ul>
+<h3>Limits</h3>
+<ul>
+<li><strong>Loss to follow-up.</strong> If those who leave the study differ from those who stay, the comparison is biased.</li>
+<li><strong>Time and cost.</strong> Rare diseases or those with long latency require large, long cohorts.</li>
+<li><strong>Confounding.</strong> The exposed and unexposed may differ in other factors, and there is no randomisation to equalise them.</li>
+</ul>
+<h3>Exercise</h3>
+<p>In a 10-year cohort, 20% of participants dropped out, and those who dropped out were mostly low-income people, with a higher risk of illness. What effect can this have on the result?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>Differential loss leads to selection bias: those who remain are the healthiest, and the observed incidence may be lower than the real one. If the loss is greater in one of the exposure groups, the comparison between them is also distorted. That is why studies report the percentage lost and compare those who stayed with those who left.</p>
+</div></details>
+</div>
+</section><section class="topic" id="ensaio-clinico" aria-labelledby="ensaio-clinico-h">
+<h2 id="ensaio-clinico-h"><span class="n"><span data-l="pt">Tópico 31</span><span data-l="en">Topic 31</span></span><span data-l="pt">Ensaio clínico randomizado</span><span data-l="en">Randomised clinical trial</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">No ensaio clínico randomizado o pesquisador sorteia quem recebe a intervenção e quem recebe o comparador. É o desenho mais forte para saber se uma intervenção funciona.</p>
+<h3>Por que sortear</h3>
+<p>Na randomização, cada participante tem a mesma chance de ir para cada grupo. Com grupos grandes, isso tende a equilibrar fatores conhecidos e desconhecidos que poderiam confundir o resultado: idade, gravidade, estilo de vida. Se os grupos são parecidos no início e a única diferença é a intervenção, a diferença no desfecho pode ser atribuída a ela (ou ao acaso, que a estatística avalia).</p>
+<h3>Elementos importantes</h3>
+<ul>
+<li><strong>Grupo comparador:</strong> placebo ou o tratamento já usado.</li>
+<li><strong>Ocultação da alocação:</strong> quem recruta os participantes não pode saber para qual grupo o próximo vai, para não escolher quem entra em cada um.</li>
+<li><strong>Cegamento:</strong> participantes e avaliadores não sabem quem recebeu o quê, para evitar viés de avaliação e de expectativa.</li>
+<li><strong>Análise por intenção de tratar:</strong> analisam-se as pessoas nos grupos para os quais foram sorteadas, mesmo que não tenham seguido o tratamento, para preservar o equilíbrio da randomização.</li>
+<li><strong>Desfecho definido antes</strong> e tamanho de amostra calculado para detectar a diferença esperada.</li>
+</ul>
+<h3>Fases dos ensaios com medicamentos</h3>
+<p>Fase I: segurança e dose, em poucas pessoas. Fase II: eficácia inicial e segurança. Fase III: comparação com o tratamento padrão ou placebo, em muitas pessoas (é a fase que costuma embasar o registro). Fase IV: acompanhamento depois da aprovação, em uso real.</p>
+<h3>Ética</h3>
+<p>Só é ético sortear quando existe dúvida real sobre qual intervenção é melhor. O estudo precisa de aprovação de um comitê de ética em pesquisa (no Brasil, o sistema CEP/Conep), de consentimento livre e esclarecido e de monitoramento da segurança.</p>
+<h3>Limites</h3>
+<ul>
+<li>Custo e duração.</li>
+<li>Participantes selecionados, que podem não representar os pacientes reais (validade externa).</li>
+<li>Não serve para exposições nocivas (não se sorteia pessoas para fumar).</li>
+</ul>
+<h3>Exercício</h3>
+<p>Um ensaio comparou um medicamento com placebo, mas os médicos sabiam quem recebia o quê e avaliaram os sintomas dos pacientes. Qual risco existe?</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Viés de avaliação: sabendo quem tomou o medicamento, o médico pode, sem perceber, interpretar os sintomas de forma mais favorável a ele. O cegamento de quem avalia evita isso, principalmente quando o desfecho é subjetivo (dor, humor).</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">In the randomised clinical trial, the researcher randomly assigns who receives the intervention and who receives the comparator. It is the strongest design to find out whether an intervention works.</p>
+<h3>Why randomise</h3>
+<p>With randomisation, each participant has the same chance of going to each group. With large groups, this tends to balance known and unknown factors that could confound the result: age, severity, lifestyle. If the groups are similar at the start and the only difference is the intervention, the difference in outcome can be attributed to it (or to chance, which statistics evaluates).</p>
+<h3>Important elements</h3>
+<ul>
+<li><strong>Comparator group:</strong> placebo or the treatment already in use.</li>
+<li><strong>Allocation concealment:</strong> whoever recruits the participants must not know which group the next one will go to, so they cannot choose who enters each group.</li>
+<li><strong>Blinding:</strong> participants and assessors do not know who received what, to avoid assessment and expectation bias.</li>
+<li><strong>Intention-to-treat analysis:</strong> people are analysed in the groups they were randomised to, even if they did not follow the treatment, to preserve the balance of randomisation.</li>
+<li><strong>Outcome defined in advance</strong> and sample size calculated to detect the expected difference.</li>
+</ul>
+<h3>Phases of drug trials</h3>
+<p>Phase I: safety and dose, in few people. Phase II: initial efficacy and safety. Phase III: comparison with the standard treatment or placebo, in many people (the phase that usually supports registration). Phase IV: follow-up after approval, in real use.</p>
+<h3>Ethics</h3>
+<p>Randomising is ethical only when there is real doubt about which intervention is better. The study needs approval from a research ethics committee (in Brazil, the CEP/Conep system), informed consent and safety monitoring.</p>
+<h3>Limits</h3>
+<ul>
+<li>Cost and duration.</li>
+<li>Selected participants, who may not represent real patients (external validity).</li>
+<li>Not suitable for harmful exposures (people are not randomised to smoke).</li>
+</ul>
+<h3>Exercise</h3>
+<p>A trial compared a drug with placebo, but the doctors knew who received what and assessed the patients' symptoms. What is the risk?</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>Assessment bias: knowing who took the drug, the doctor may, without realising, interpret symptoms more favourably for it. Blinding the assessor avoids this, especially when the outcome is subjective (pain, mood).</p>
+</div></details>
+</div>
+</section><section class="topic" id="vieses-confusao" aria-labelledby="vieses-confusao-h">
+<h2 id="vieses-confusao-h"><span class="n"><span data-l="pt">Tópico 32</span><span data-l="en">Topic 32</span></span><span data-l="pt">Vieses, confusão e causalidade</span><span data-l="en">Bias, confounding and causality</span></h2>
+<div data-l="pt" lang="pt-BR">
+<p class="lead">Uma associação pode ser acaso, viés, confusão ou causa. Ler um estudo é perguntar, nessa ordem, o que mais poderia explicar o resultado.</p>
+<h3>Acaso</h3>
+<p>Em amostras pequenas, diferenças aparecem por sorte. O intervalo de confiança e o valor-p avaliam o papel do acaso (veja a parte de Bioestatística). Eles não dizem nada sobre viés ou confusão.</p>
+<h3>Viés</h3>
+<p>Viés é um erro sistemático no desenho ou na condução do estudo que empurra o resultado em uma direção. Aumentar a amostra não o corrige.</p>
+<ul>
+<li><strong>Viés de seleção:</strong> os participantes escolhidos ou que ficam no estudo não representam a população (controles inadequados, perdas de seguimento, só pacientes de um hospital de referência).</li>
+<li><strong>Viés de informação:</strong> erros na medida da exposição ou do desfecho. Inclui o viés de memória, o de avaliação (quem sabe a exposição avalia o desfecho de forma diferente) e o erro de instrumentos.</li>
+</ul>
+<h3>Confusão</h3>
+<p>Confusão ocorre quando um terceiro fator se associa à exposição e ao desfecho e cria, ou esconde, uma associação. Um fator de confusão (1) está associado à exposição, (2) é causa do desfecho e (3) não está no caminho entre exposição e desfecho.</p>
+<p>Um exemplo clássico: o consumo de café parece associado ao câncer de pulmão, mas fumantes tomam mais café e o fumo causa o câncer. O mesmo mecanismo explica o exemplo do sorvete e do tubarão: nos meses quentes, vende-se mais sorvete e há mais gente no mar, e por isso mais ataques de tubarão. O calor é o fator de confusão.</p>
+<h3>Exemplo resolvido (dados fictícios)</h3>
+<table class="data">
+<thead><tr><th scope="col">Grupo</th><th scope="col">Bebe café: casos ÷ pessoas</th><th scope="col">Não bebe café: casos ÷ pessoas</th><th scope="col">RR</th></tr></thead>
+<tbody>
+<tr><th scope="row">Todos</th><td>84 ÷ 1.000 = 8,4%</td><td>36 ÷ 1.000 = 3,6%</td><td>2,33</td></tr>
+<tr><th scope="row">Fumantes</th><td>80 ÷ 800 = 10%</td><td>20 ÷ 200 = 10%</td><td>1,0</td></tr>
+<tr><th scope="row">Não fumantes</th><td>4 ÷ 200 = 2%</td><td>16 ÷ 800 = 2%</td><td>1,0</td></tr>
+</tbody></table>
+<p>No grupo todo, o café parece mais que dobrar o risco. Separando fumantes e não fumantes (estratificação), o risco é igual nos dois grupos de café: a associação vinha do fumo.</p>
+<h3>Como lidar com a confusão</h3>
+<ul>
+<li><strong>No desenho:</strong> randomização (a mais completa, porque também equilibra o que não se mediu), restrição (incluir só não fumantes) e pareamento.</li>
+<li><strong>Na análise:</strong> estratificação e ajuste estatístico (regressão multivariada). Só se ajusta o que foi medido.</li>
+</ul>
+<h3>Quando a associação é causal?</h3>
+<p>Não há um teste único. Os critérios propostos por Austin Bradford Hill ajudam a pesar a evidência: a causa vem antes do efeito (temporalidade, o único indispensável), a associação é forte, consistente em vários estudos, tem gradiente dose-resposta, é plausível do ponto de vista biológico, coerente com o que se sabe, há evidência experimental e analogia com outras causas conhecidas, e a exposição se relaciona a um desfecho específico. Nenhum critério sozinho prova causalidade.</p>
+<h3>Exercício</h3>
+<p>Um estudo observacional mostra que pessoas que tomam vitamina D têm menos infartos. Cite um possível fator de confusão e uma forma de investigar melhor.</p>
+<details class="ans"><summary>Ver resposta comentada</summary><div class="ans__body">
+<p>Quem toma suplementos costuma ter mais renda, melhor alimentação e se cuidar mais, e isso por si só reduz o risco de infarto. Para separar os efeitos, é possível ajustar por esses fatores na análise, mas o que não foi medido continua confundindo. O desenho mais convincente seria um ensaio randomizado.</p>
+</div></details>
+</div>
+<div data-l="en" lang="en">
+<p class="lead">An association may be chance, bias, confounding or cause. Reading a study means asking, in this order, what else could explain the result.</p>
+<h3>Chance</h3>
+<p>In small samples, differences appear by luck. The confidence interval and the p-value evaluate the role of chance (see the Biostatistics part). They say nothing about bias or confounding.</p>
+<h3>Bias</h3>
+<p>Bias is a systematic error in the design or conduct of the study that pushes the result in one direction. Increasing the sample does not fix it.</p>
+<ul>
+<li><strong>Selection bias:</strong> the participants chosen, or who remain in the study, do not represent the population (inadequate controls, loss to follow-up, only patients from a referral hospital).</li>
+<li><strong>Information bias:</strong> errors in measuring exposure or outcome. It includes recall bias, assessment bias (those who know the exposure assess the outcome differently) and instrument error.</li>
+</ul>
+<h3>Confounding</h3>
+<p>Confounding occurs when a third factor is associated with the exposure and the outcome and creates, or hides, an association. A confounder (1) is associated with the exposure, (2) is a cause of the outcome and (3) is not on the path between exposure and outcome.</p>
+<p>A classic example: coffee consumption seems associated with lung cancer, but smokers drink more coffee and smoking causes cancer. The same mechanism explains the ice cream and shark example: in hot months more ice cream is sold and more people are in the sea, and so there are more shark attacks. Heat is the confounder.</p>
+<h3>Worked example (fictional data)</h3>
+<table class="data">
+<thead><tr><th scope="col">Group</th><th scope="col">Drinks coffee: cases ÷ people</th><th scope="col">Does not drink coffee: cases ÷ people</th><th scope="col">RR</th></tr></thead>
+<tbody>
+<tr><th scope="row">Everyone</th><td>84 ÷ 1,000 = 8.4%</td><td>36 ÷ 1,000 = 3.6%</td><td>2.33</td></tr>
+<tr><th scope="row">Smokers</th><td>80 ÷ 800 = 10%</td><td>20 ÷ 200 = 10%</td><td>1.0</td></tr>
+<tr><th scope="row">Non-smokers</th><td>4 ÷ 200 = 2%</td><td>16 ÷ 800 = 2%</td><td>1.0</td></tr>
+</tbody></table>
+<p>In the whole group, coffee seems to more than double the risk. Separating smokers and non-smokers (stratification), the risk is the same in both coffee groups: the association came from smoking.</p>
+<h3>How to deal with confounding</h3>
+<ul>
+<li><strong>In the design:</strong> randomisation (the most complete, because it also balances what was not measured), restriction (include only non-smokers) and matching.</li>
+<li><strong>In the analysis:</strong> stratification and statistical adjustment (multivariable regression). Only what was measured can be adjusted for.</li>
+</ul>
+<h3>When is an association causal?</h3>
+<p>There is no single test. The criteria proposed by Austin Bradford Hill help weigh the evidence: the cause comes before the effect (temporality, the only indispensable one), the association is strong, consistent across studies, has a dose-response gradient, is biologically plausible, is coherent with what is known, there is experimental evidence and analogy with other known causes, and the exposure relates to a specific outcome. No single criterion proves causality.</p>
+<h3>Exercise</h3>
+<p>An observational study shows that people who take vitamin D have fewer heart attacks. Name a possible confounder and a way to investigate further.</p>
+<details class="ans"><summary>See the commented answer</summary><div class="ans__body">
+<p>People who take supplements tend to have higher income, a better diet and take more care of themselves, and this alone reduces the risk of heart attack. To separate the effects, we can adjust for these factors in the analysis, but whatever was not measured still confounds. The most convincing design would be a randomised trial.</p>
+</div></details>
+</div>
+</section>
+<section class="topic" id="aprofundar" aria-labelledby="aprofundar-h">
+<h2 id="aprofundar-h"><span data-l="pt">Para aprofundar</span><span data-l="en">Going further</span></h2>
+<p><span data-l="pt">Livros e fontes que acompanham esta parte da disciplina.</span><span data-l="en">Books and sources that accompany this part of the course.</span></p>
+<ul class="refs"><li>ALMEIDA FILHO, N.; BARRETO, M. L. <em>Epidemiologia &amp; Saúde: fundamentos, métodos e aplicações</em>. Rio de Janeiro: Guanabara Koogan, 2011.</li><li>ROUQUAYROL, M. Z.; GURGEL, M. <em>Rouquayrol: epidemiologia &amp; saúde</em>. 8. ed. Rio de Janeiro: MedBook, 2018.</li><li>GORDIS, L. <em>Epidemiologia</em>. 5. ed. Rio de Janeiro: Thieme Revinter, 2017.</li></ul>
+</section>
+</div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+<p data-l="pt">Site de estudo de Indicadores de Saúde, por Jason Gomes, PhD em Ciências. Material educacional; não substitui orientação clínica.</p><p data-l="en">Study site for Health Indicators, by Jason Gomes, PhD in Sciences. Educational material; it does not replace clinical guidance.</p>
+<p data-l="pt">Conteúdo organizado com apoio de inteligência artificial, sob responsabilidade do autor. <a href="sobre.html#ia" data-page="sobre.html" data-hash="#ia">Leia a declaração de uso de IA</a>.</p><p data-l="en">Content organised with the support of artificial intelligence, under the author's responsibility. <a href="sobre.html#ia" data-page="sobre.html" data-hash="#ia">Read the AI use statement</a>.</p>
+<p data-l="pt">Os exemplos numéricos são fictícios, salvo quando indicado.</p><p data-l="en">Numerical examples are fictional unless stated otherwise.</p>
+<p data-l="pt">Conteúdo de Jason Gomes, licenciado sob <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)</a>. Você pode copiar, adaptar e usar, inclusive em outras disciplinas, desde que cite o autor e indique se fez alterações.</p><p data-l="en">Content by Jason Gomes, licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You may copy, adapt and reuse it, including in other courses, as long as you credit the author and indicate any changes.</p>
+</div></footer>
+</body>
+</html>
