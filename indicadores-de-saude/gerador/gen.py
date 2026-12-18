@@ -2,61 +2,28 @@
 """Gera o site de estudo bilíngue (pt-BR / en) em /home/claude/estudo/public."""
 import html, math, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from content_epi import EPI
-from content_bio import BIO
-from content_rev_epi import REV_EPI
-from content_rev_bio import REV_BIO
 from mathify import convert_pages
-from content_novos_epi import NOVOS_EPI
-from content_est import EST
+from conteudo import carregar
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 DRAFT = os.environ.get("RASCUNHO", "1") != "0"   # RASCUNHO=0 python3 gen.py  -> versão final, sem a faixa amarela nem os avisos de pendência
 
-# ---------------------------------------------------------------- conteúdo
-# Ordem e blocos de cada parte. Cada bloco: (título pt, título en, [ids dos tópicos]).
-EPI_BLOCKS = [
-    ("Conceitos", "Concepts", ["introducao", "determinantes", "historia-natural"]),
-    ("Medidas de frequência", "Measures of frequency", ["descritiva", "incidencia", "prevalencia", "testes-diagnosticos"]),
-    ("Mortalidade e fontes de dados", "Mortality and data sources", ["mortalidade-1", "mortalidade-2", "padronizacao", "datasus"]),
-    ("As três transições", "The three transitions", ["transicao-demografica", "transicao-epidemiologica", "transicao-nutricional"]),
-]
-BIO_BLOCKS = [
-    ("Dados e descrição", "Data and description", ["definicao", "amostragem", "variaveis", "descritiva-numerica", "valor-z", "pressao-arterial"]),
-    ("Inferência", "Inference", ["hipoteses-erros", "valor-p", "intervalo-confianca"]),
-    ("Revisão", "Review", ["revisao"]),
-]
-EST_BLOCKS = [
-    ("Primeiros passos", "First steps", ["estudos-intro", "medidas-associacao"]),
-    ("Estudos observacionais", "Observational studies", ["estudo-transversal", "estudo-ecologico", "estudo-caso-controle", "estudo-coorte"]),
-    ("Experimento e causalidade", "Experiment and causality", ["ensaio-clinico", "vieses-confusao"]),
-]
-
-def _order(topics, blocks, extra=None):
-    byid = {t["id"]: t for t in topics}
-    if extra:
-        byid.update(extra)
-    out, used = [], set()
-    for _, _, ids in blocks:
-        for i in ids:
-            out.append(byid[i]); used.add(i)
-    missing = [i for i in byid if i not in used]
-    assert not missing, f"tópicos fora dos blocos: {missing}"
-    return out
-
-EPI = _order(EPI, EPI_BLOCKS, NOVOS_EPI)
-BIO = _order(BIO, BIO_BLOCKS)
-EST = _order(EST, EST_BLOCKS)
-for T, REV in ((EPI, REV_EPI), (BIO, REV_BIO)):
-    for t in T:
-        r = REV.get(t["id"])
-        if r:
-            t["title"], t["pt"], t["en"] = r["title"], r["pt"], r["en"]
+# ---------------------------------------------------------------- conteúdo (tudo vem do arquivo conteudo.txt)
+PARTES, GLOBAIS = carregar()
+PARTE = {p["id"]: p for p in PARTES}
+EPI = [t for b in PARTE["epi"]["blocos"] for t in b["topicos"]]
+BIO = [t for b in PARTE["bio"]["blocos"] for t in b["topicos"]]
+EST = [t for b in PARTE["est"]["blocos"] for t in b["topicos"]]
+EPI_BLOCKS = [(b["pt"], b["en"], [t["id"] for t in b["topicos"]]) for b in PARTE["epi"]["blocos"]]
+BIO_BLOCKS = [(b["pt"], b["en"], [t["id"] for t in b["topicos"]]) for b in PARTE["bio"]["blocos"]]
+EST_BLOCKS = [(b["pt"], b["en"], [t["id"] for t in b["topicos"]]) for b in PARTE["est"]["blocos"]]
+REFS_EPI, REFS_BIO, REFS_EST = PARTE["epi"]["refs"], PARTE["bio"]["refs"], PARTE["est"]["refs"]
 
 n = 0
 for t in EPI + BIO + EST:
     n += 1
     t["n"] = n
+
 
 # ---------------------------------------------------------------- figuras (SVG estático, acessível)
 def fmt(x, lang, d=1):
@@ -381,39 +348,9 @@ def part_page(fname, key, topics, title, intro, refs, blocks):
     return page(fname, f"{t_pt} | Indicadores de Saúde | Jason Gomes", f"{t_en} | Health Indicators | Jason Gomes",
                 i_pt, i_en, body, fname)
 
-REFS_EPI = [
-    "ALMEIDA FILHO, N.; BARRETO, M. L. <em>Epidemiologia &amp; Saúde: fundamentos, métodos e aplicações</em>. Rio de Janeiro: Guanabara Koogan, 2011.",
-    "ROUQUAYROL, M. Z.; GURGEL, M. <em>Rouquayrol: epidemiologia &amp; saúde</em>. 8. ed. Rio de Janeiro: MedBook, 2018.",
-    "GORDIS, L. <em>Epidemiologia</em>. 5. ed. Rio de Janeiro: Thieme Revinter, 2017.",
-    "PEREIRA, M. G. <em>Epidemiologia: teoria e prática</em>. Rio de Janeiro: Guanabara Koogan.",
-    "Tabuladores do SUS (TABNET e TABWIN): <a href=\"https://www.gov.br/saude/pt-br/composicao/seidigi/demas/tabuladores\" rel=\"noopener\">portal do Ministério da Saúde</a>.",
-]
-REFS_EST = [
-    "ALMEIDA FILHO, N.; BARRETO, M. L. <em>Epidemiologia &amp; Saúde: fundamentos, métodos e aplicações</em>. Rio de Janeiro: Guanabara Koogan, 2011.",
-    "ROUQUAYROL, M. Z.; GURGEL, M. <em>Rouquayrol: epidemiologia &amp; saúde</em>. 8. ed. Rio de Janeiro: MedBook, 2018.",
-    "GORDIS, L. <em>Epidemiologia</em>. 5. ed. Rio de Janeiro: Thieme Revinter, 2017.",
-]
-REFS_BIO = [
-    "VIEIRA, S. <em>Introdução à bioestatística</em>. Rio de Janeiro: GEN, 2021.",
-    "VIEIRA, S. <em>Bioestatística: tópicos avançados</em>. Rio de Janeiro: GEN, 2023.",
-    "MARTINEZ, E. Z. <em>Bioestatística para os cursos de graduação da área da saúde</em>. São Paulo: Blucher, 2015.",
-]
-
 def index_page():
-    intro_pt = [
-        "Quando alguém diz que um medicamento funciona, por trás dessa frase há um número: uma diferença entre grupos, medida em um estudo. Para saber se vale a pena confiar nele, é preciso entender como o estudo foi feito: quem foi escolhido para participar (amostragem), como as pessoas foram distribuídas entre os grupos (randomização) e quanto da diferença pode ser acaso. É preciso entender também que o efeito pode variar de uma população para outra.",
-        "O mesmo vale para a saúde coletiva. Não falamos da saúde de uma pessoa: falamos de populações, e uma população só aparece para nós em forma de indicadores, como incidência, prevalência e mortalidade. Saber ler esses números, e saber fazer as contas por trás deles, é a primeira habilidade desta disciplina. Mas número sozinho não explica nada.",
-        "Dois erros são comuns. Quem entende bem os determinantes sociais da saúde, mas não domina a bioestatística, não consegue dizer se uma diferença é real, quão grande ela é e quanta incerteza carrega. Quem domina a conta, mas não conhece os determinantes sociais nem o funcionamento do sistema público de saúde, calcula bem e interpreta mal. Juntar as duas competências é difícil, e é exatamente isso que esta disciplina propõe.",
-        "Uma diferença entre dois indicadores pode vir da região, da classe social, da cor ou etnia, da alimentação e do acesso a comida de qualidade, da água limpa, do acesso aos serviços de saúde. A epidemiologia nos dá as perguntas e os desenhos de estudo. A bioestatística nos dá as ferramentas para responder com rigor. Os determinantes sociais nos ajudam a entender o que está por trás do número. Sem os três olhares, enxergamos só uma parte do quadro.",
-        "Esta disciplina é para futuros médicos. Ao final, o objetivo é que você consiga ler um indicador, dizer o que ele mostra e o que não mostra, e explicar o que pode estar por trás dele.",
-    ]
-    intro_en = [
-        "When someone says a drug works, behind that sentence there is a number: a difference between groups, measured in a study. To know whether it is worth trusting, you need to understand how the study was done: who was chosen to take part (sampling), how people were assigned to the groups (randomisation) and how much of the difference may be chance. You also need to understand that the effect may vary from one population to another.",
-        "The same goes for public health. We are not talking about one person's health: we are talking about populations, and a population only appears to us in the form of indicators, such as incidence, prevalence and mortality. Knowing how to read these numbers, and how to do the calculations behind them, is the first skill of this course. But a number alone explains nothing.",
-        "Two mistakes are common. Someone who understands the social determinants of health well but has not mastered biostatistics cannot say whether a difference is real, how large it is and how much uncertainty it carries. Someone who masters the calculation but knows neither the social determinants nor how the public health system works calculates well and interprets badly. Combining the two skills is hard, and that is exactly what this course sets out to do.",
-        "A difference between two indicators may come from region, social class, colour or ethnicity, diet and access to good food, clean water, access to health services. Epidemiology gives us the questions and the study designs. Biostatistics gives us the tools to answer rigorously. The social determinants help us understand what lies behind the number. Without the three views, we see only part of the picture.",
-        "This course is for future physicians. By the end, the aim is that you can read an indicator, say what it shows and what it does not show, and explain what may lie behind it.",
-    ]
+    intro_pt = GLOBAIS["inicio_pt"]
+    intro_en = GLOBAIS["inicio_en"]
     prose_pt = "".join(f"<p>{p}</p>" for p in intro_pt)
     prose_en = "".join(f"<p>{p}</p>" for p in intro_en)
     def toc(topics, fname, key, title_pt, title_en, blocks):
@@ -458,42 +395,10 @@ def about_page():
         pend = ('<div class="note">' + both(
             "<strong>Pendências (visíveis só no rascunho):</strong> formas de contato (e-mail institucional, LinkedIn). Antes de publicar, revise o conteúdo: a declaração de IA afirma que o autor validou os textos.",
             "<strong>Pending items (visible only in the draft):</strong> contact details (institutional e-mail, LinkedIn). Before publishing, review the content: the AI statement says the author validated the texts.", "p") + '</div>')
-    pt = '''<p>Sou fonoaudiólogo, doutor e mestre em Ciências pela Universidade Federal de São Paulo (Unifesp), com formação em Educação e Saúde na Infância e Adolescência. Sou professor da Universidade Nove de Julho (Uninove) desde 2019: lecionei no curso de Psicologia de 2019 a 2025 e, em 2026, passei a lecionar no curso de Medicina, onde atuo na disciplina Indicadores de Saúde e como responsável por três Unidades Curriculares de Extensão, sobre doenças crônicas, pessoas idosas e populações vulneráveis.</p>
-<h2>Trajetória</h2>
-<ul>
-<li>Autor de conteúdo e validador científico da trilha de fonoaudiologia de um curso do Ministério da Saúde sobre biofotônica, oferecido pela UNA-SUS e produzido pela Uninove, em 2026. Participei da análise das evidências, da validação do material e da elaboração e gravação das aulas, com exercícios e estudos de caso.</li>
-<li>Vice-presidente do conselho regional de fonoaudiologia de São Paulo, de 2019 a 2022.</li>
-<li>Conselheiro municipal e estadual de saúde, com participação em conferência nacional de saúde, em diálogo com gestores e atores políticos.</li>
-<li>Membro fundador do Fórum sobre Medicalização.</li>
-</ul>
-<h2>Como posso contribuir</h2>
-<ul>
-<li>Ensino e produção de material educacional em epidemiologia, bioestatística e saúde coletiva, com exemplos práticos e linguagem acessível.</li>
-<li>Revisão e validação científica de conteúdo em saúde, com leitura crítica de evidências.</li>
-<li>Participação em políticas públicas de saúde e direitos, a partir da experiência em conselhos.</li>
-</ul>'''
-    en = '''<p>I am a speech-language pathologist with a PhD and a master's degree in Sciences from the Federal University of São Paulo (Unifesp), with training in Education and Health in Childhood and Adolescence. I have been a professor at Universidade Nove de Julho (Uninove) since 2019: I taught in the Psychology programme from 2019 to 2025 and, in 2026, began teaching in Medicine, where I work in the course Health Indicators and am responsible for three Extension Curricular Units, on chronic diseases, older people and vulnerable populations.</p>
-<h2>Background</h2>
-<ul>
-<li>Content author and scientific validator of the speech-language pathology track of a Ministry of Health course on photonics, offered through UNA-SUS and produced by Uninove, in 2026. I took part in the analysis of the evidence, the validation of the material and the creation and recording of the lessons, with exercises and case studies.</li>
-<li>Vice-president of the São Paulo regional council of speech-language pathology, from 2019 to 2022.</li>
-<li>Municipal and state health councillor, with participation in a national health conference, in dialogue with managers and political actors.</li>
-<li>Founding member of the Forum on Medicalisation.</li>
-</ul>
-<h2>How I can contribute</h2>
-<ul>
-<li>Teaching and producing educational material in epidemiology, biostatistics and public health, with practical examples and accessible language.</li>
-<li>Review and scientific validation of health content, with critical reading of evidence.</li>
-<li>Taking part in public policy on health and rights, drawing on experience in councils.</li>
-</ul>'''
+    pt = GLOBAIS["sobre_pt"]
+    en = GLOBAIS["sobre_en"]
     ia = ('<section class="ia" id="ia" aria-labelledby="ia-h"><h2 id="ia-h">' + both("Declaração sobre o uso de inteligência artificial", "Statement on the use of artificial intelligence") + '</h2>'
-          + both("Este site foi organizado com o apoio de uma ferramenta de inteligência artificial (Claude, da Anthropic). Ela foi usada para estruturar o conteúdo, redigir versões iniciais de textos e exemplos a partir do material e das orientações do autor, conferir cálculos e montar as páginas.",
-                 "This site was organised with the support of an artificial intelligence tool (Claude, by Anthropic). It was used to structure the content, draft initial versions of texts and examples from the author's material and guidance, check calculations and assemble the pages.", "p")
-          + both("As decisões sobre o que ensinar, a validação do conteúdo e a versão publicada são do autor, Jason Gomes, PhD em Ciências, que responde integralmente por ele. Nenhum dado pessoal foi usado: os exemplos numéricos são fictícios, salvo quando indicado.",
-                 "The decisions about what to teach, the validation of the content and the published version are the author's, Jason Gomes, PhD in Sciences, who is fully responsible for it. No personal data were used: the numerical examples are fictional unless stated otherwise.", "p")
-          + both("Ferramentas de IA podem errar. Se você encontrar um erro, avise o autor para que seja corrigido. O material é educacional e não substitui orientação clínica.",
-                 "AI tools can make mistakes. If you find an error, please tell the author so it can be corrected. The material is educational and does not replace clinical guidance.", "p")
-          + '</section>')
+          + "".join(both(p, e, "p") for p, e in zip(GLOBAIS["ia_pt"], GLOBAIS["ia_en"])) + '</section>')
     body = f'''<div class="wrap about">
 <h1>{both("Sobre", "About")}</h1>
 <div data-l="pt" lang="pt-BR">{pt}</div>
@@ -507,22 +412,13 @@ def about_page():
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    files = {
-        "index.html": index_page(),
-        "epidemiologia.html": part_page("epidemiologia.html", "epi", EPI,
-            ("Parte 1: Epidemiologia", "Part 1: Epidemiology"),
-            ("Do processo saúde-doença aos indicadores de morbidade e mortalidade, aos testes diagnósticos e às transições demográfica, epidemiológica e nutricional.",
-             "From the health-disease process to morbidity and mortality indicators, diagnostic tests and the demographic, epidemiological and nutritional transitions."), REFS_EPI, EPI_BLOCKS),
-        "bioestatistica.html": part_page("bioestatistica.html", "bio", BIO,
-            ("Parte 2: Bioestatística", "Part 2: Biostatistics"),
-            ("De variáveis e amostragem ao teste de hipóteses e ao intervalo de confiança.",
-             "From variables and sampling to hypothesis testing and the confidence interval."), REFS_BIO, BIO_BLOCKS),
-        "estudos.html": part_page("estudos.html", "est", EST,
-            ("Parte 3: Estudos em saúde", "Part 3: Health studies"),
-            ("Como os estudos são desenhados: transversal, ecológico, caso-controle, coorte e ensaio clínico, as medidas de associação e os vieses.",
-             "How studies are designed: cross-sectional, ecological, case-control, cohort and clinical trial, the measures of association and biases."), REFS_EST, EST_BLOCKS),
-        "sobre.html": about_page(),
-    }
+    files = {"index.html": index_page()}
+    for p in PARTES:
+        topics = {"epi": EPI, "bio": BIO, "est": EST}[p["id"]]
+        blocks = {"epi": EPI_BLOCKS, "bio": BIO_BLOCKS, "est": EST_BLOCKS}[p["id"]]
+        files[p["arquivo"]] = part_page(p["arquivo"], p["id"], topics, (p["titulo-pt"], p["titulo-en"]),
+                                        (p["resumo-pt"], p["resumo-en"]), p["refs"], blocks)
+    files["sobre.html"] = about_page()
     files = convert_pages(files)
     for name, content in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:

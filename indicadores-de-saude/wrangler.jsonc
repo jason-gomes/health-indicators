@@ -1,8 +1,6 @@
 {
-  // O nome precisa ser igual ao nome do projeto no painel da Cloudflare.
+  // Cloudflare Pages. O nome precisa ser igual ao nome do projeto no painel.
   "name": "indicadores-de-saude",
-  "compatibility_date": "2026-12-09",
-  "assets": {
-    "directory": "./public"
-  }
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-12-09"
 }
