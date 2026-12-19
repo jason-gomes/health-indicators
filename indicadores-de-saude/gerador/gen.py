@@ -393,8 +393,8 @@ def about_page():
     pend = ""
     if DRAFT:
         pend = ('<div class="note">' + both(
-            "<strong>Pendências (visíveis só no rascunho):</strong> formas de contato (e-mail institucional, LinkedIn). Antes de publicar, revise o conteúdo: a declaração de IA afirma que o autor validou os textos.",
-            "<strong>Pending items (visible only in the draft):</strong> contact details (institutional e-mail, LinkedIn). Before publishing, review the content: the AI statement says the author validated the texts.", "p") + '</div>')
+            "<strong>Pendências (visíveis só no rascunho):</strong> forma de contato (e-mail institucional). Antes de publicar, revise o conteúdo: a declaração de IA afirma que o autor validou os textos.",
+            "<strong>Pending items (visible only in the draft):</strong> contact details (institutional e-mail). Before publishing, review the content: the AI statement says the author validated the texts.", "p") + '</div>')
     pt = GLOBAIS["sobre_pt"]
     en = GLOBAIS["sobre_en"]
     ia = ('<section class="ia" id="ia" aria-labelledby="ia-h"><h2 id="ia-h">' + both("Declaração sobre o uso de inteligência artificial", "Statement on the use of artificial intelligence") + '</h2>'
@@ -403,6 +403,9 @@ def about_page():
 <h1>{both("Sobre", "About")}</h1>
 <div data-l="pt" lang="pt-BR">{pt}</div>
 <div data-l="en" lang="en">{en}</div>
+<section id="links" aria-labelledby="links-h"><h2 id="links-h">{both("Perfis", "Profiles")}</h2>
+<ul><li><a href="https://busca-cv-lattes.cnpq.br/curriculo/1288762186101461" rel="noopener">{both("Currículo Lattes (CNPq)", "Lattes CV (CNPq, Brazil)")}</a></li>
+<li><a href="https://br.linkedin.com/in/jason-gomes-b5186870" rel="noopener">LinkedIn</a></li></ul></section>
 {ia}
 {pend}
 </div>'''
